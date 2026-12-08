@@ -195,3 +195,9 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 
 - Asad Bilal confirmed that `desktop-privacy@ajxtech` was available upstream and that the official upstream validator passed without errors.
 - The owner confirmed that the fork was created, branch `add-desktop-privacy` was pushed with submission commit `11906ec03`, and the pull request was opened successfully. Submission is complete and maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)
+
+## 2026-12-09 · Discoverability and GitHub Pages review
+
+- Improved the README’s download path, task headings, compatibility summary, and FAQs. The discoverability audit records the proposed repository description and topics, search query map, channel promotion plans, and launch checks. [Discoverability audit](DISCOVERABILITY.md)
+- Prepared a static product page in `site/` with canonical and Open Graph metadata, accurate software structured data, a sitemap, and crawler guidance. The GitHub Pages workflow runs only when manually selected on the main branch.
+- This work is ready for local review. Live GitHub About fields, browser rendering, and deployment could not be verified in this session. Cinnamon Spices maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)

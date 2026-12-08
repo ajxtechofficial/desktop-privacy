@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop Privacy | Hide desktop icons on Linux Mint Cinnamon</title>
+  <meta name="description" content="Hide and restore Nemo desktop icons in one click on Linux Mint Cinnamon. Download the free Desktop Privacy applet for screen recordings and screen sharing.">
+  <link rel="canonical" href="https://ajxtechofficial.github.io/desktop-privacy/">
+  <meta name="theme-color" content="#101915">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desktop Privacy">
+  <meta property="og:title" content="Desktop Privacy for Linux Mint Cinnamon">
+  <meta property="og:description" content="Hide and restore Nemo desktop icons in one click before recording or sharing your screen.">
+  <meta property="og:url" content="https://ajxtechofficial.github.io/desktop-privacy/">
+  <meta property="og:image" content="https://ajxtechofficial.github.io/desktop-privacy/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Desktop Privacy applet icon and the text Hide desktop icons in one click">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://ajxtechofficial.github.io/desktop-privacy/#software",
+    "name": "Desktop Privacy",
+    "description": "A Linux Mint Cinnamon panel applet that hides and restores Nemo desktop icons.",
+    "url": "https://ajxtechofficial.github.io/desktop-privacy/",
+    "image": "https://ajxtechofficial.github.io/desktop-privacy/assets/icon.png",
+    "softwareVersion": "1.0.0",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Linux Mint with Cinnamon and Nemo",
+    "softwareRequirements": "Cinnamon 6.6 or newer and a compatible, writable Nemo desktop-layout setting.",
+    "downloadUrl": "https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip",
+    "releaseNotes": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0",
+    "license": "https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE",
+    "author": {
+      "@type": "Person",
+      "name": "Asad Bilal"
+    },
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD",
+      "url": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.png" width="36" height="36" alt="">
+        <span>Desktop Privacy</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="platform">Linux Mint Cinnamon applet</p>
+        <h1 id="hero-title">Hide desktop icons <span>in one click.</span></h1>
+        <p class="intro">Keep desktop filenames out of screen recordings and screen shares. Click the panel eye icon to hide Nemo desktop icons, then click it again to restore the previous layout.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip">Download v1.0.0</a>
+          <a class="button secondary" href="https://github.com/ajxtechofficial/desktop-privacy">View source</a>
+        </div>
+        <p class="hero-note">Free and open source under the MIT License.</p>
+      </div>
+      <figure class="states">
+        <div class="state-item">
+          <div class="state-icon"><img src="assets/visible-symbolic.svg" width="27" height="27" alt=""></div>
+          <div><strong>Visible</strong><span>Click to hide desktop icons</span></div>
+        </div>
+        <div class="state-item state-hidden">
+          <div class="state-icon"><img src="assets/hidden-symbolic.svg" width="27" height="27" alt=""></div>
+          <div><strong>Hidden</strong><span>Click to restore desktop icons</span></div>
+        </div>
+        <figcaption>Panel icon states</figcaption>
+      </figure>
+    </section>
+
+    <section id="install" class="section wrap">
+      <h2>Install Desktop Privacy</h2>
+      <ol class="steps">
+        <li>
+          <h3>Download and verify</h3>
+          <p>Save the <a href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip">ZIP</a> and <a href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256">SHA-256 checksum</a> together and verify the download.</p>
+          <pre><code>sha256sum -c desktop-privacy-1.0.0.zip.sha256</code></pre>
+        </li>
+        <li>
+          <h3>Run the installer</h3>
+          <p>Extract the ZIP and open the extracted directory in a terminal. Run the installer as your regular user.</p>
+          <pre><code>./scripts/install.sh</code></pre>
+        </li>
+        <li>
+          <h3>Add it to the Cinnamon panel</h3>
+          <p>Open <strong>Menu → Preferences → Applets</strong>, select <strong>Desktop Privacy</strong>, and click <strong>Add (+)</strong>. The optional shortcut, status text, and notifications are available under <strong>Configure</strong>.</p>
+        </li>
+      </ol>
+      <p><a href="https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0">Release notes and downloads</a></p>
+    </section>
+
+    <section id="compatibility" class="section wrap">
+      <h2>Compatibility and testing</h2>
+      <dl class="compatibility">
+        <dt>Tested environment</dt>
+        <dd>Linux Mint 22.3, Cinnamon 6.6.9, Nemo 6.6.3, and X11.</dd>
+        <dt>Requirements</dt>
+        <dd>Cinnamon 6.6 or newer and Nemo with a compatible, writable desktop layout setting.</dd>
+        <dt>Unverified</dt>
+        <dd>Wayland, other Mint, Cinnamon, or Nemo versions, actual multi-monitor behavior, live panel keyboard navigation, and clean-account ZIP installation.</dd>
+        <dt>Cinnamon Spices</dt>
+        <dd>Submitted. Maintainer approval is pending. <a href="https://github.com/linuxmint/cinnamon-spices-applets/pull/9432">Track pull request #9432</a>.</dd>
+      </dl>
+      <p><a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/docs/TESTING.md#unverified-compatibility">Read the test record</a></p>
+    </section>
+
+    <section id="faq" class="section wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="questions">
+        <article>
+          <h3>Will hiding icons delete my desktop files?</h3>
+          <p>No. Desktop Privacy changes Nemo’s desktop layout setting. Files and folders stay in place and remain accessible through the file manager.</p>
+        </article>
+        <article>
+          <h3>Does it hide windows or notifications in recordings?</h3>
+          <p>Desktop Privacy hides desktop icons only. Windows, notifications, and other visible content can still appear. Check your capture preview before sharing.</p>
+        </article>
+        <article>
+          <h3>Can I hide desktop icons with a keyboard shortcut?</h3>
+          <p>Yes. Right-click the applet, open <strong>Configure</strong>, and assign an available combination to <strong>Toggle desktop icons</strong>. The shortcut starts unassigned.</p>
+        </article>
+        <article>
+          <h3>Does Desktop Privacy work offline?</h3>
+          <p>Yes. Once the ZIP is downloaded, installation and use work offline on a compatible Cinnamon system. The applet does not send telemetry.</p>
+        </article>
+        <article>
+          <h3>Why does the applet show a warning icon?</h3>
+          <p>Hover over the panel icon for the reason. Check that Nemo manages the desktop, Nemo desktop autostart is enabled, and the desktop layout setting is writable.</p>
+        </article>
+        <article>
+          <h3>How do I restore icons after removing the applet?</h3>
+          <p>Choose a visible layout in <strong>System Settings → Desktop</strong> or run the command below in your Cinnamon session to show icons on the primary display.</p>
+          <pre><code>gsettings set org.nemo.desktop desktop-layout "'true::false'"</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Desktop Privacy by Asad Bilal</span>
+      <div>
+        <a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE">MIT License</a>
+        <a href="https://github.com/ajxtechofficial/desktop-privacy/issues">Report an issue</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

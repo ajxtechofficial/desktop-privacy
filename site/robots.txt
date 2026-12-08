@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajxtechofficial.github.io/desktop-privacy/sitemap.xml

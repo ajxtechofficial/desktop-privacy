@@ -1,4 +1,4 @@
-# Desktop Privacy
+# Desktop Privacy for Linux Mint Cinnamon
 
 Desktop Privacy is a Linux Mint Cinnamon applet that hides desktop icons with one click and restores them when you’re done. Use it before recording a tutorial, sharing your screen, or giving a demonstration.
 
@@ -6,22 +6,14 @@ Version 1.0.0 by Asad Bilal · Applet ID `desktop-privacy@ajxtech`
 
 [GitHub repository](https://github.com/ajxtechofficial/desktop-privacy) · [v1.0.0 release](https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0)
 
-## Features
+## What Desktop Privacy does
 
 - Left-click to hide or restore Nemo desktop icons. The eye icon and tooltip follow Cinnamon’s Desktop settings.
 - Right-click for the current state, hide/show, About, Configure and Cinnamon’s normal Remove action.
 - Turn on status text, a keyboard shortcut, or notifications in Configure. All three are optional and off by default.
 - Restore the previous Nemo monitor layout when it was saved. The current visibility is preserved across applet removal, Cinnamon restart and login.
 
-## Compatibility
-
-The test environment is Linux Mint 22.3 with Cinnamon 6.6.9, Nemo 6.6.3, and X11. The installer requires Cinnamon 6.6 or newer and a writable, compatible Nemo `org.nemo.desktop` `desktop-layout` setting.
-
-Live panel keyboard navigation, icon placement and restoration with multiple connected monitors, and installation from the release ZIP in a fresh Cinnamon account remain unverified. Wayland and other combinations of Mint, Cinnamon, and Nemo versions are unverified. The applet targets Cinnamon. [Full test results](docs/TESTING.md#unverified-compatibility)
-
-The applet runs inside Cinnamon. The installer uses Bash, Python 3, `gsettings`, `flock` and standard file utilities included with the target Mint version. Installation and use work offline under your normal user account.
-
-## Install
+## Install Desktop Privacy
 
 [Download the installation ZIP](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip) and [its SHA-256 checksum](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256). Before extracting, keep both files in the same directory and run `sha256sum -c desktop-privacy-1.0.0.zip.sha256` there.
 
@@ -35,7 +27,7 @@ The installer copies the applet to `~/.local/share/cinnamon/applets/desktop-priv
 
 For an update, rerun `./scripts/install.sh`. Cinnamon keeps applet preferences in your user configuration directory. If the panel is still running the previous code, remove and re-add the applet and keep its preferences if Cinnamon asks. Reopen the Applets settings if its list was already open during installation.
 
-## Use
+## Hide desktop icons before screen recording
 
 1. Click the eye icon before recording. The eye-off icon means Nemo is configured to hide icons on every desktop display.
 2. Check your recording preview for other visible material before going live.
@@ -50,6 +42,42 @@ Right-click the applet and select **Configure**. In **Toggle desktop icons**, cl
 ### Reset preferences
 
 Right-click the applet and choose **Configure → More options → Reset to defaults**. Cinnamon clears the shortcut and saved monitor layout and turns off status text and notifications. Nemo keeps using its current layout until you toggle or change it. If the icons are hidden when you reset, the next restore shows them on the primary display.
+
+## Compatibility and testing
+
+| | Desktop Privacy 1.0.0 |
+| --- | --- |
+| Tested | Linux Mint 22.3, Cinnamon 6.6.9, Nemo 6.6.3, and X11 |
+| Required | Cinnamon 6.6 or newer and Nemo managing the desktop with a compatible, writable `org.nemo.desktop` `desktop-layout` setting |
+| Unverified | Wayland, other Mint, Cinnamon, or Nemo versions, actual multi-monitor rendering and restoration, live panel keyboard navigation, and clean-account installation from the ZIP |
+
+The installer uses Bash, Python 3, `gsettings`, `flock`, and standard file utilities included with the tested Mint version. Installation and use work offline under your normal user account. [Full test results](docs/TESTING.md#unverified-compatibility)
+
+## Frequently asked questions
+
+### Where can I download Desktop Privacy?
+
+Version 1.0.0 is available from the GitHub release. Download the ZIP and checksum, then follow the [installation instructions](#install-desktop-privacy). The [Cinnamon Spices submission](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432) is awaiting maintainer approval.
+
+### Can I hide desktop icons without deleting my files?
+
+Yes. Desktop Privacy changes whether Nemo displays icons on the desktop. Your files and folders stay in place and remain accessible in the file manager.
+
+### Can I toggle desktop icons with a keyboard shortcut?
+
+Yes. The optional shortcut starts unassigned. Open **Configure** and set **Toggle desktop icons** to an available key combination. [Shortcut setup](#optional-keyboard-shortcut)
+
+### Does it hide everything on my screen?
+
+It hides desktop icons. Windows, notifications, and anything else visible in your recording area still need your attention. Preview the capture before recording or sharing. [Privacy and limitations](#privacy-and-limitations)
+
+### Does it support Wayland or more than one monitor?
+
+Live testing used X11 on Linux Mint 22.3. The applet follows Nemo’s configured display layout, and the primary-display fallback after a preferences reset passed. Wayland and rendering and restoration with multiple connected monitors remain unverified. [Compatibility and testing](#compatibility-and-testing)
+
+### Why does the panel icon show a warning?
+
+Hover over it to see the reason. Nemo desktop autostart may be disabled, or the desktop layout setting may be unavailable. If icons stay hidden after removal, use Cinnamon’s Desktop settings or the [restoration command](#emergency-restoration).
 
 ## Uninstall
 
