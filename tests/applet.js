@@ -1,0 +1,222 @@
+const {Atk, Clutter, Gio, GLib} = imports.gi;
+const Params = imports.misc.params;
+const visibility = imports.visibility;
+
+function equal(actual, expected, message) {
+    if (actual !== expected)
+        throw new Error(`${message}: expected ${expected}, got ${actual}`);
+}
+
+class MenuItem {
+    constructor(label, options) {
+        this.text = label;
+        // Mirror PopupBaseMenuItem's constructor options and use Cinnamon's strict parser.
+        this.options = Params.parse(options, {
+            reactive: true,
+            activate: true,
+            hover: true,
+            sensitive: true,
+            style_class: null,
+            focusOnHover: true,
+        });
+        this.actor = {can_focus: this.options.reactive};
+    }
+    setLabel(text) { this.text = text; }
+    setSensitive(sensitive) { this.sensitive = sensitive; }
+    connect(_signal, handler) { this.activate = handler; }
+}
+
+class TextIconApplet {
+    constructor(...args) { this._init(...args); }
+    _init() {
+        this.actor = {
+            set_can_focus: focusable => this.focusable = focusable,
+            set_accessible_role: role => this.role = role,
+            set_accessible_name: name => this.accessibleName = name,
+            connect: (_signal, handler) => { this.keyHandler = handler; return 17; },
+            disconnect: id => { equal(id, 17, 'Disconnect keyboard signal'); this.keyHandler = null; },
+        };
+        this.menu = [];
+        this._applet_context_menu = {
+            addMenuItem: item => this.menu.push(item),
+            toggle: () => this.menuOpened = !this.menuOpened,
+        };
+    }
+    finalizeContextMenu() {
+        this.context_menu_item_about = {label: {set_text: text => this.about = text}};
+    }
+    setAllowedLayout(layout) { this.allowedLayout = layout; }
+    set_show_label_in_vertical_panels(show) { this.verticalLabel = show; }
+    set_applet_icon_symbolic_path(path) { this.icon = path; }
+    set_applet_label(label) { this.panelLabel = label; }
+    set_applet_tooltip(tooltip) { this.tooltip = tooltip; }
+}
+
+if (GLib.getenv('GSETTINGS_BACKEND') !== 'memory')
+    throw new Error('Run this test with the isolated memory GSettings backend.');
+
+const directory = ARGV[0];
+const [, bytes] = GLib.file_get_contents(`${directory}/applet.js`);
+const [, schemaBytes] = GLib.file_get_contents(`${directory}/settings-schema.json`);
+const schema = JSON.parse(new TextDecoder().decode(schemaBytes));
+const preferences = Object.fromEntries(Object.entries(schema).map(([key, setting]) => [key, setting.default]));
+let activeSettings;
+class AppletSettings {
+    constructor(applet) {
+        this.applet = applet;
+        this.isReady = true;
+        this.callbacks = new Map();
+        activeSettings = this;
+    }
+    bind(key, property, callback) {
+        Object.defineProperty(this.applet, property, {
+            get: () => preferences[key],
+            set: value => preferences[key] = value,
+            configurable: true,
+        });
+        this.callbacks.set(key, callback);
+    }
+    getValue(key) { return preferences[key]; }
+    setValue(key, value) { preferences[key] = value; this.callbacks.get(key)?.call(this.applet); }
+    finalize() { this.callbacks.clear(); activeSettings = null; }
+}
+const load = new Function('imports', 'require', `${new TextDecoder().decode(bytes)}; return main;`);
+const native = new Gio.Settings({schema_id: 'org.nemo.desktop'});
+const hotkeys = new Map();
+const notifications = [];
+let rejectShortcut = false;
+const ui = {
+    applet: {TextIconApplet, AllowedLayout: {BOTH: 'both'}},
+    main: {
+        keybindingManager: {
+            addHotKey: (name, keys, callback) => {
+                if (rejectShortcut)
+                    return false;
+                hotkeys.set(name, {keys, callback});
+                return true;
+            },
+            removeHotKey: name => hotkeys.delete(name),
+        },
+        notify: (_title, message) => notifications.push(message),
+    },
+    popupMenu: {PopupMenuItem: MenuItem},
+    settings: {AppletSettings},
+};
+const repeated = 4;
+let currentEvent = null;
+const testClutter = Object.create(Clutter, {
+    EventFlags: {value: {FLAG_REPEATED: repeated}},
+    get_current_event: {value: () => currentEvent},
+});
+function dispatchShortcut(callback, flags, stageDispatch = false) {
+    currentEvent = {get_flags: () => flags};
+    try {
+        if (stageDispatch)
+            callback(null, null, {get_name: () => 'shortcut', get_mask: () => 0});
+        else
+            callback(null, null, null, {get_name: () => 'shortcut'});
+    } finally {
+        currentEvent = null;
+    }
+}
+const main = load({gi: {Atk, GLib, Clutter: testClutter}, ui}, () => visibility);
+const applet = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 1);
+applet.finalizeContextMenu();
+applet.on_applet_added_to_panel();
+
+equal(applet.tooltip, 'Desktop icons visible — click to hide', 'Initial tooltip');
+equal(applet.accessibleName, applet.tooltip, 'Accessible description follows state');
+equal(applet.role, Atk.Role.PUSH_BUTTON, 'Accessible button role');
+equal(applet.focusable, true, 'Actor is focusable');
+equal(applet.about, 'About Desktop Privacy', 'Native about label');
+equal(applet.allowedLayout, 'both', 'Horizontal and vertical panels');
+equal(applet.verticalLabel, false, 'Status label stays out of vertical panels');
+equal(applet.panelLabel, '', 'Panel text is off by default');
+equal(applet.icon.endsWith('/visible-symbolic.svg'), true, 'Visible icon');
+equal(applet.menu[0].options.reactive, false, 'Status row is informational');
+equal(applet.menu[0].actor.can_focus, false, 'Status row is skipped by keyboard focus');
+equal(applet.menu[1].actor.can_focus, true, 'Toggle action is keyboard focusable');
+equal(applet.menu[1].text, 'Hide desktop icons', 'Hide action');
+equal(hotkeys.size, 0, 'No shortcut is registered by default');
+
+applet.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'false::false', 'Left click hides');
+equal(applet.icon.endsWith('/hidden-symbolic.svg'), true, 'Hidden icon');
+equal(applet.tooltip, 'Desktop icons hidden — click to restore', 'Hidden tooltip');
+equal(applet.menu[1].text, 'Show desktop icons', 'Restore action');
+equal(notifications.length, 0, 'Notifications are off by default');
+applet.menu[1].activate();
+equal(native.get_string('desktop-layout'), 'true::false', 'Context menu restores');
+
+applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Return});
+equal(native.get_string('desktop-layout'), 'false::false', 'Enter toggles while focused');
+applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Menu});
+equal(applet.menuOpened, true, 'Menu key opens context menu');
+
+native.set_string('desktop-layout', 'true::true');
+equal(applet.tooltip, 'Desktop icons visible — click to hide', 'External layout refreshes UI');
+native.set_boolean('show-desktop-icons', false);
+equal(applet.icon.endsWith('/unavailable-symbolic.svg'), true, 'Unavailable icon');
+equal(applet.menu[1].sensitive, false, 'Unavailable action is disabled');
+equal(applet.tooltip.includes('autostart'), true, 'Unavailable tooltip explains problem');
+
+native.set_boolean('show-desktop-icons', true);
+activeSettings.setValue('show-status-text', true);
+equal(applet.panelLabel, 'Visible', 'Optional panel status updates');
+activeSettings.setValue('notify-on-toggle', true);
+activeSettings.setValue('toggle-shortcut', '<Control><Alt>h::');
+let [{keys, callback}] = hotkeys.values();
+equal(keys, '<Control><Alt>h', 'Optional accelerator is registered');
+dispatchShortcut(callback, 0);
+equal(native.get_string('desktop-layout'), 'false::false', 'Shortcut toggles');
+equal(applet.panelLabel, 'Hidden', 'Panel status follows shortcut');
+equal(notifications.at(-1), 'Desktop icons hidden', 'Enabled notification follows confirmed toggle');
+for (let repeat = 0; repeat < 20; repeat++) {
+    dispatchShortcut(callback, repeated, repeat % 2 === 0);
+    equal(native.get_string('desktop-layout'), 'false::false', 'Holding shortcut does not reverse the toggle');
+    equal(notifications.length, 1, 'Repeats do not notify');
+}
+dispatchShortcut(callback, 0, true);
+equal(native.get_string('desktop-layout'), 'true::true', 'Next deliberate press restores immediately');
+dispatchShortcut(callback, 0);
+equal(native.get_string('desktop-layout'), 'false::false', 'Rapid deliberate press hides immediately');
+equal(notifications.length, 3, 'Each deliberate press notifies once');
+equal(activeSettings.getValue('restore-layout'), 'true::true', 'Monitor layout is persisted before hiding');
+
+rejectShortcut = true;
+activeSettings.setValue('toggle-shortcut', '<Control><Alt>j');
+equal(hotkeys.size, 0, 'Changing shortcut unregisters old accelerator');
+equal(applet.menu[0].text.includes('Could not register'), true, 'Registration failure shown in context menu');
+activeSettings.setValue('toggle-shortcut', '');
+equal(applet.menu[0].text.includes('Could not register'), false, 'Clearing shortcut clears error');
+rejectShortcut = false;
+activeSettings.setValue('toggle-shortcut', '<Control><Alt>j');
+equal(hotkeys.size, 1, 'Replacement accelerator registered');
+
+applet.on_applet_removed_from_panel();
+equal(native.get_string('desktop-layout'), 'false::false', 'Removal keeps icons hidden');
+equal(applet.keyHandler, null, 'Keyboard handler released');
+equal(activeSettings, null, 'Preferences finalized');
+equal(hotkeys.size, 0, 'Hotkey unregistered on removal');
+
+const restored = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 2);
+restored.on_applet_added_to_panel();
+equal(restored.tooltip, 'Desktop icons hidden — click to restore', 'Re-added applet reads current visibility');
+restored.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'true::true', 'Re-added applet restores persisted monitor layout');
+restored.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'false::false', 'Reset test starts with icons hidden');
+for (const [key, setting] of Object.entries(schema))
+    activeSettings.setValue(key, setting.default);
+equal(native.get_string('desktop-layout'), 'false::false', 'Reset leaves Nemo layout untouched');
+equal(restored.panelLabel, '', 'Reset returns to icon-only mode');
+equal(hotkeys.size, 0, 'Reset unregisters the shortcut');
+const notificationsAfterReset = notifications.length;
+restored.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'true::false', 'Reset clears remembered layout without reloading the applet');
+equal(notifications.length, notificationsAfterReset, 'Reset disables notifications');
+restored.on_applet_removed_from_panel();
+
+native.set_string('desktop-layout', 'true::true');
+equal(applet.tooltip, 'Desktop icons hidden — click to restore', 'Removed applet receives no further updates');
+print('Panel applet controller tests passed (mock Cinnamon UI and real in-memory Gio).');

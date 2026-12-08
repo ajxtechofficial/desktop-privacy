@@ -1,0 +1,4 @@
+/dist/
+/docs/screenshots/
+__pycache__/
+*.py[cod]
