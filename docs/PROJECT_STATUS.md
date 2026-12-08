@@ -162,3 +162,9 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 - **Privacy and licensing.** The source tree, Git history, and release ZIP were checked for known screenshot bytes, credential patterns, private contact details, and personal file paths. The only bundled images are the four original project icons. The MIT notice and applet payload match the audited development candidate.
 - **Verification.** The source and extracted ZIP passed the isolated suite. The archive rebuilt byte-for-byte from its extracted contents. The ZIP checksum, archive inventory, and local documentation links and anchors were verified.
 - **Compatibility.** Panel keyboard navigation, physical multi-monitor rendering and restoration, and a clean-account install of the publication ZIP remain unverified. The broader platform limits are recorded in the testing guide. [Compatibility record](TESTING.md#unverified-compatibility)
+
+## 2026-12-08 · GitHub publication preflight
+
+- **Target.** Asad Bilal approved publication of Desktop Privacy 1.0.0 to the public GitHub repository `ajxtechofficial/desktop-privacy`. The local `v1.0.0` tag identifies the reviewed release snapshot.
+- **Verification.** The public checkout and release ZIP passed the final privacy and license review, the isolated verification suite, and checksum and archive integrity checks. The private development bundle matched its recorded checksum.
+- **Publication status.** GitHub CLI selected the requested account, but its API connection failed. The account login and repository name availability could not be verified. Repository creation, push, release creation, and public download verification remain pending.
