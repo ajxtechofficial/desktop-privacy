@@ -201,3 +201,8 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 - Improved the README’s download path, task headings, compatibility summary, and FAQs. The discoverability audit records the proposed repository description and topics, search query map, channel promotion plans, and launch checks. [Discoverability audit](DISCOVERABILITY.md)
 - Prepared a static product page in `site/` with canonical and Open Graph metadata, accurate software structured data, a sitemap, and crawler guidance. The GitHub Pages workflow runs only when manually selected on the main branch.
 - This work is ready for local review. Live GitHub About fields, browser rendering, and deployment could not be verified in this session. Cinnamon Spices maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)
+
+## 2026-12-09 · Discoverability publication preflight
+
+- The owner authorized publishing the README and Pages changes. GitHub API access, Git remote lookup, and the Pages hostname were unavailable from this session. The push, About updates, Pages deployment, and live verification remain pending.
+- Added normal-terminal commands for a fast-forward public-branch push, About updates, a manual Pages deployment, and live verification against the reviewed site files and release checksum. [Publication commands](DISCOVERABILITY.md#publish-and-verify-from-a-normal-terminal)

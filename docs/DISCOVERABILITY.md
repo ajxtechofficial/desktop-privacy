@@ -63,3 +63,113 @@ Use genuine recordings with cleared artwork and synthetic desktop items. Mention
 3. Check the final URL, canonical response, social preview image, sitemap, host-root robots policy, and both release downloads. Validate the JSON-LD vocabulary with Schema Markup Validator. Update the About description, topics, and website after the site resolves.
 4. Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap, and record an initial baseline. Review indexed status, relevant query impressions, and clicks after two and four weeks. If Bing AI Performance data is available, record cited URLs and grounding queries as diagnostic signals. [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
 5. Review which questions users actually ask and update the answers with verified information. Track GitHub referral traffic and public release download counts separately from search performance. Keep campaign links on the canonical page or GitHub release and use campaign parameters only for measurement.
+
+## Publish and verify from a normal terminal
+
+Run the following from Bash with GitHub CLI signed into `ajxtechofficial`. The preflight checks the target repository, verifies that the push is a fast-forward, and checks the files touched by each outgoing commit. The push sends only the public checkout’s `main` branch.
+
+```bash
+(
+  set -euo pipefail
+  cd "$HOME/Documents/projects/desktop-privacy/dist/desktop-privacy-public"
+  repo=ajxtechofficial/desktop-privacy
+  remote="https://github.com/$repo.git"
+  site=https://ajxtechofficial.github.io/desktop-privacy/
+  tag_commit=013c434862d7ca530651eb04973e653f639d2fb7
+
+  test "$(gh api user --jq .login)" = ajxtechofficial
+  test "$(gh api "repos/$repo" --jq '.full_name + " " + .visibility + " " + .default_branch')" = "$repo public main"
+  test "$(git remote get-url origin)" = "$remote"
+  test "$(git remote get-url --push origin)" = "$remote"
+  test "$(git branch --show-current)" = main
+  test -z "$(git status --porcelain)"
+  git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+  git merge-base --is-ancestor origin/main HEAD
+  test "$(git rev-parse 'v1.0.0^{commit}')" = "$tag_commit"
+  test "$(git ls-remote "$remote" 'refs/tags/v1.0.0^{}' | cut -f1)" = "$tag_commit"
+  git log --format= --name-only --no-renames --diff-merges=first-parent origin/main..HEAD |
+    awk 'NF && $0 !~ /^(README\.md|docs\/(DISCOVERABILITY|PROJECT_STATUS|RELEASING)\.md|\.github\/workflows\/pages\.yml|site\/(\.nojekyll|LICENSE|index\.html|robots\.txt|sitemap\.xml|styles\.css|assets\/(icon\.png|social-card\.png|hidden-symbolic\.svg|visible-symbolic\.svg)))$/ {
+      print "Unexpected outgoing path:", $0 > "/dev/stderr"; unexpected=1
+    } END { exit unexpected }'
+
+  if pages=$(gh api "repos/$repo/pages" 2>&1); then
+    test -z "$(printf '%s' "$pages" | python3 -c 'import json, sys; print(json.load(sys.stdin).get("cname") or "")')"
+    pages_method=PUT
+  elif [[ "$pages" == *"(HTTP 404)"* ]]; then
+    pages_method=POST
+  else
+    printf '%s\n' "$pages" >&2
+    exit 1
+  fi
+
+  git push --no-follow-tags origin HEAD:refs/heads/main
+  gh repo edit "$repo" \
+    --description 'Hide and restore Nemo desktop icons in one click on Linux Mint Cinnamon. A free, open-source panel applet for screen recording and screen sharing.' \
+    --add-topic linux,linux-mint,cinnamon,cinnamon-applet,nemo,desktop-icons,desktop-privacy,screen-recording,open-source
+  gh api --method "$pages_method" "repos/$repo/pages" -f build_type=workflow >/dev/null
+
+  commit=$(git rev-parse HEAD)
+  previous=$(gh run list --repo "$repo" --workflow pages.yml --branch main \
+    --event workflow_dispatch --commit "$commit" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+  gh workflow run pages.yml --repo "$repo" --ref main
+  run=
+  for attempt in {1..12}; do
+    run=$(gh run list --repo "$repo" --workflow pages.yml --branch main \
+      --event workflow_dispatch --commit "$commit" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+    if [[ -n "$run" && "$run" != "$previous" ]]; then
+      break
+    fi
+    sleep 5
+  done
+  test -n "$run"
+  test "$run" != "$previous"
+  gh run watch "$run" --repo "$repo" --exit-status
+  test "$(gh api "repos/$repo/pages" --jq .html_url)" = "$site"
+)
+```
+
+If the preflight finds a custom domain, review the canonical and social URLs for that domain before deployment. If the CLI cannot write Pages settings, use **Settings → Pages → Build and deployment → GitHub Actions**. [GitHub Pages API](https://docs.github.com/en/rest/pages/pages)
+
+After the workflow succeeds, download the live files anonymously. The comparisons cover the canonical link, Open Graph tags, JSON-LD, sitemap, and crawl file through the exact published bytes.
+
+```bash
+(
+  set -euo pipefail
+  cd "$HOME/Documents/projects/desktop-privacy/dist/desktop-privacy-public"
+  repo=ajxtechofficial/desktop-privacy
+  site=https://ajxtechofficial.github.io/desktop-privacy/
+  release="https://github.com/$repo/releases"
+  zip=desktop-privacy-1.0.0.zip
+  check=$(mktemp -d)
+  trap 'rm -r -- "$check"' EXIT
+
+  curl -fsSL --retry 5 --retry-all-errors -D "$check/headers" \
+    "${site}" -o "$check/index.html"
+  cmp site/index.html "$check/index.html"
+  if grep -Eiq '^x-robots-tag:.*(noindex|none)' "$check/headers"; then
+    printf 'The live page returned a restrictive X-Robots-Tag header.\n' >&2
+    exit 1
+  fi
+  for file in styles.css sitemap.xml robots.txt assets/icon.png assets/social-card.png \
+    assets/visible-symbolic.svg assets/hidden-symbolic.svg; do
+    curl -fsSL "${site}$file" -o "$check/asset"
+    cmp "site/$file" "$check/asset"
+  done
+  curl -fsSL "$release/tag/v1.0.0" -o /dev/null
+  curl -fsSL "$release/download/v1.0.0/$zip" -o "$check/$zip"
+  curl -fsSL "$release/download/v1.0.0/$zip.sha256" -o "$check/$zip.sha256"
+  cmp "dist/$zip.sha256" "$check/$zip.sha256"
+  (cd "$check" && sha256sum -c "$zip.sha256")
+  status=$(curl -sSL -o "$check/root-robots" -w '%{http_code}' \
+    https://ajxtechofficial.github.io/robots.txt)
+  case "$status" in
+    200) cat "$check/root-robots" ;;
+    404) printf 'The host has no root robots.txt.\n' ;;
+    *) printf 'Host-root crawler policy could not be read (HTTP %s).\n' "$status" >&2; exit 1 ;;
+  esac
+  gh repo edit "$repo" --homepage "$site"
+  gh api "repos/$repo" --jq '{description, homepage, topics}'
+)
+```
+
+If a host-root crawler file exists, check its rules for the Pages path and the search crawlers before recording crawl access as verified. Inspect the live page on desktop and mobile and use URL inspection after launch to verify eligibility and discover any indexing issues.
