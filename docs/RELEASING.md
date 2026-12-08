@@ -11,7 +11,7 @@ The latest live run confirmed native About and Remove, hidden state after panel 
 - **Clean-account acceptance.** Install the final verified ZIP, check initial state and first-run defaults, review the Cinnamon journal, and verify removal in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Outstanding desktop checks.** Panel keyboard navigation and actual multi-monitor compatibility remain unverified. Check icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other Mint, Cinnamon, and Nemo versions, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Cinnamon Spices.** The Spices submission has its own requirements below.
+- **Cinnamon Spices.** Submission completed. Maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)
 
 ## License audit
 
@@ -70,4 +70,6 @@ desktop-privacy@ajxtech/
 
 Copy the applet payload and MIT notice from this project. Use a Spices-specific README that explains how to use the applet and keep the runtime fully self-contained. The validator also checks metadata UUID matching, ASCII metadata, reserved keys and translation file placement. Run `./validate-spice desktop-privacy@ajxtech` from the Spices checkout, review the code against the current repository guidance, and open a pull request only with authorization. [Spices review guidance](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/.github/copilot-instructions.md).
 
-The separate local staging checkout contains the listing, tagged runtime, license, reviewed screenshot, and pull request draft. The official validator passed on the completed directory. Submission awaits a UUID availability check and validation against a fresh upstream checkout, and approval to submit.
+The separate local staging checkout contains the listing, tagged runtime, license, reviewed screenshot, and pull request draft. The official validator passed on the completed directory.
+
+On 2026-12-09, Asad Bilal confirmed that the UUID was available upstream and the official upstream validator passed without errors. He confirmed creation of the fork, push of branch `add-desktop-privacy` with submission commit `11906ec03`, and successful opening of the pull request. Submission is complete and maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)

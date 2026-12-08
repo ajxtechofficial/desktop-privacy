@@ -2,7 +2,7 @@
 
 Product owner and developer: Asad Bilal. Applet UUID: `desktop-privacy@ajxtech`. Target version: `1.0.0`. Local timestamps use Asia/Karachi (UTC+05:00).
 
-## Current status · 2026-12-08
+## Current status · 2026-12-09
 
 The owner confirmed repeated visibility toggling, accurate hover tooltips, desktop file integrity, wallpaper and open applications remaining unaffected, visibility persistence across logout and login, and vertical panel compatibility. The shortcut retest confirmed the auto-repeat fix, resolution of notification flooding, reassignment, and disabling. Earlier live passes covered optional notifications, right-click actions, light and dark themes, panel resizing, and visibility persistence and restoration after a Cinnamon restart. External changes to all four Nemo layouts updated the applet’s global status.
 
@@ -23,7 +23,7 @@ Asad Bilal approved the MIT License for 1.0.0. The earlier 22-file MIT verificat
 - **Clean-account ZIP acceptance (01–03 and part of 04–07 and 20–21).** Verify installation, first panel add, initial state, first-run defaults, runtime logs, and removal using the final ZIP in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Panel keyboard navigation and actual multi-monitor compatibility (parts of 10 and 16).** Verify keyboard focus and activation on the panel, and icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other versions of Mint, Cinnamon, or Nemo, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Cinnamon Spices.** The completed staging directory passed the official validator. An upstream UUID availability check, validation in a fresh upstream checkout, and owner approval to open the pull request remain. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
+- **Cinnamon Spices.** Submission completed. Maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)
 
 ## 2026-12-08 00:56 +05:00 · Phase 0 · Read-only environment audit
 
@@ -190,3 +190,8 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 - Staged the owner-approved lossless 94 × 42 PNG crop showing the crossed-out eye and **Hidden** status. The crop retained the source pixels and contains no visible personal information or third-party artwork. The original PNG’s checksum is unchanged.
 - The official validator passed on the completed submission directory. GitHub access from this session could not confirm whether the UUID exists in current upstream `master`. The submission commands include that check and a validator rerun before the fork and pull request.
 - The existing compatibility record applies. The published v1.0.0 tag and release assets and the private development bundle were left intact. [Unverified compatibility](TESTING.md#unverified-compatibility)
+
+## 2026-12-09 · Cinnamon Spices submission confirmed by the owner
+
+- Asad Bilal confirmed that `desktop-privacy@ajxtech` was available upstream and that the official upstream validator passed without errors.
+- The owner confirmed that the fork was created, branch `add-desktop-privacy` was pushed with submission commit `11906ec03`, and the pull request was opened successfully. Submission is complete and maintainer approval is pending. [Pull request #9432](https://github.com/linuxmint/cinnamon-spices-applets/pull/9432)
