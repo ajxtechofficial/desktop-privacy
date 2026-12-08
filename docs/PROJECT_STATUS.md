@@ -18,12 +18,12 @@ The development checkout retained six original captures of the hidden and visibl
 
 Asad Bilal approved the MIT License for 1.0.0. The earlier 22-file MIT verification ZIP had SHA-256 `7c83f4f6be3c7c990be8dfbc3d493b7f53499da78105e785c0be39de398e0ac5`. The publication candidate contains the same applet and MIT notice with public-facing documentation. Its SHA-256 is `58c8ca09606da73671cb049059ed1e94de16fdca213ae48d91a2ec06342f4c7d`. [License audit and release procedure](RELEASING.md#license-audit)
 
-### Remaining 1.0.0 release blockers
+### Remaining validation and distribution work
 
 - **Clean-account ZIP acceptance (01–03 and part of 04–07 and 20–21).** Verify installation, first panel add, initial state, first-run defaults, runtime logs, and removal using the final ZIP in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Panel keyboard navigation and actual multi-monitor compatibility (parts of 10 and 16).** Verify keyboard focus and activation on the panel, and icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other versions of Mint, Cinnamon, or Nemo, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Cinnamon Spices.** A submission needs a cleared screenshot, staged submission files, official validation, and owner approval to open the pull request. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
+- **Cinnamon Spices.** The staged submission needs a cleared screenshot, validation in a fresh upstream checkout, and owner approval to open the pull request. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
 
 ## 2026-12-08 00:56 +05:00 · Phase 0 · Read-only environment audit
 
@@ -173,3 +173,9 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 
 - Asad Bilal confirmed that `ajxtechofficial/desktop-privacy` is public and contains the reviewed source, the pushed `v1.0.0` tag, and the published release. He confirmed that both release assets were uploaded and that the local checksum passed. [GitHub repository](https://github.com/ajxtechofficial/desktop-privacy) · [v1.0.0 release](https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0)
 - Added the public installation links and verified the local release assets and private bundle against their existing checksums. The public documentation update leaves the release tag and assets in place. The public checkout excludes the private screenshots and development bundle.
+
+## 2026-12-08 · Cinnamon Spices submission staged
+
+- Reviewed the current Spices submission guide, contribution rules, review guidance, and validator. The staged listing uses `desktop-privacy@ajxtech` and the confirmed author handle `ajxtechofficial`. The MIT notice accompanies the installed payload. Its code, metadata, settings schema, and original icons match the GitHub tag byte for byte.
+- The staged payload passed JavaScript syntax, Gio visibility, and applet controller checks. The official validator succeeded on a disposable copy with a test PNG and reported the missing capture in the actual staging directory. The staging checkout contains no test or private screenshot.
+- Prepared copyright-safe capture instructions, the PR title and body, and commands for the owner’s normal terminal. The real screenshot, fresh upstream UUID check and validation, and submission approval remain outstanding. The compatibility record still applies. [Unverified compatibility](TESTING.md#unverified-compatibility)

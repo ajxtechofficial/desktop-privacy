@@ -6,7 +6,7 @@ The owner also confirmed single-tap shortcut activation, optional notifications,
 
 The latest live run confirmed native About and Remove, hidden state after panel removal and re-addition, shortcut cleanup after removal, shortcut conflict detection, separate symbolic icon sizing, and the primary-monitor fallback after resetting preferences. Nemo retained PID `35341`. Disabling Nemo autostart showed a warning icon and explanatory tooltip, and re-enabling it restored normal operation. [Live acceptance results](TESTING.md#live-acceptance-results)
 
-## Remaining release blockers
+## Remaining verification and distribution work
 
 - **Clean-account acceptance.** Install the final verified ZIP, check initial state and first-run defaults, review the Cinnamon journal, and verify removal in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Outstanding desktop checks.** Panel keyboard navigation and actual multi-monitor compatibility remain unverified. Check icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
@@ -46,7 +46,7 @@ The published tag identifies the 1.0.0 source snapshot. Subsequent documentation
 
 ## Cinnamon Spices submission
 
-Reviewed the Cinnamon Spices applets repository on 2026-12-08. Spices uses a separate contribution format. `UUID/info.json` needs the confirmed GitHub author username and `UUID/screenshot.png` needs a real image showing the applet in use. The optional README sits alongside them. The `files/` directory must contain only `UUID/`, which contains the applet source, `metadata.json` and a square `icon.png`. [Spices submission guide](https://github.com/linuxmint/cinnamon-spices-applets#file-structure), [official validator](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/validate-spice).
+Reviewed the Cinnamon Spices applets repository on 2026-12-08. The staged `desktop-privacy@ajxtech/info.json` uses the confirmed GitHub handle `ajxtechofficial`. Spices requires `UUID/screenshot.png` showing the applet in use. The optional README sits alongside it. The `files/` directory must contain only `UUID/`, which contains the applet source, `metadata.json` and a square `icon.png`. [Spices submission guide](https://github.com/linuxmint/cinnamon-spices-applets#file-structure), [official validator](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/validate-spice).
 
 Stage a capture with cleared artwork showing the panel applet and its restore action under `desktop-privacy@ajxtech/screenshot.png`.
 
@@ -70,4 +70,4 @@ desktop-privacy@ajxtech/
 
 Copy the applet payload and MIT notice from this project. Use a Spices-specific README that explains how to use the applet and keep the runtime fully self-contained. The validator also checks metadata UUID matching, ASCII metadata, reserved keys and translation file placement. Run `./validate-spice desktop-privacy@ajxtech` from the Spices checkout, review the code against the current repository guidance, and open a pull request only with authorization. [Spices review guidance](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/.github/copilot-instructions.md).
 
-Spices submission awaits a cleared screenshot, confirmation of the GitHub author handle, staging, and official validation.
+The separate local staging checkout contains the listing, tagged runtime, license, and pull request draft. The official validator passed structural checks on a temporary copy with a test PNG. Submission awaits a cleared capture, a UUID availability check and validation against a fresh upstream checkout, and approval to submit.
