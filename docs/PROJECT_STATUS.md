@@ -23,7 +23,7 @@ Asad Bilal approved the MIT License for 1.0.0. The earlier 22-file MIT verificat
 - **Clean-account ZIP acceptance (01–03 and part of 04–07 and 20–21).** Verify installation, first panel add, initial state, first-run defaults, runtime logs, and removal using the final ZIP in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Panel keyboard navigation and actual multi-monitor compatibility (parts of 10 and 16).** Verify keyboard focus and activation on the panel, and icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other versions of Mint, Cinnamon, or Nemo, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Cinnamon Spices.** The staged submission needs a cleared screenshot, validation in a fresh upstream checkout, and owner approval to open the pull request. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
+- **Cinnamon Spices.** The completed staging directory passed the official validator. An upstream UUID availability check, validation in a fresh upstream checkout, and owner approval to open the pull request remain. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
 
 ## 2026-12-08 00:56 +05:00 · Phase 0 · Read-only environment audit
 
@@ -184,3 +184,9 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 
 - Reviewed a new 1920 × 1080 PNG. It shows the crossed-out eye and **Hidden** label on a plain desktop. The file contains no personal filenames, account details, or identifying metadata. The full-width panel includes third-party launcher artwork and the clock.
 - The official validator passed on a temporary copy. The original capture was preserved and kept outside the submission directory. The final capture needs to show the applet without the unrelated panel artwork. The upstream UUID check and approval to submit remain outstanding.
+
+## 2026-12-09 · Cinnamon Spices screenshot staged and validated
+
+- Staged the owner-approved lossless 94 × 42 PNG crop showing the crossed-out eye and **Hidden** status. The crop retained the source pixels and contains no visible personal information or third-party artwork. The original PNG’s checksum is unchanged.
+- The official validator passed on the completed submission directory. GitHub access from this session could not confirm whether the UUID exists in current upstream `master`. The submission commands include that check and a validator rerun before the fork and pull request.
+- The existing compatibility record applies. The published v1.0.0 tag and release assets and the private development bundle were left intact. [Unverified compatibility](TESTING.md#unverified-compatibility)

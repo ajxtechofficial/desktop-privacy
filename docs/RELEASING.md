@@ -48,7 +48,7 @@ The published tag identifies the 1.0.0 source snapshot. Subsequent documentation
 
 Reviewed the Cinnamon Spices applets repository on 2026-12-08. The staged `desktop-privacy@ajxtech/info.json` uses the confirmed GitHub handle `ajxtechofficial`. Spices requires `UUID/screenshot.png` showing the applet in use. The optional README sits alongside it. The `files/` directory must contain only `UUID/`, which contains the applet source, `metadata.json` and a square `icon.png`. [Spices submission guide](https://github.com/linuxmint/cinnamon-spices-applets#file-structure), [official validator](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/validate-spice).
 
-Stage a capture with cleared artwork showing the panel applet and its restore action under `desktop-privacy@ajxtech/screenshot.png`.
+The listing screenshot is a lossless crop of the running panel applet showing the crossed-out eye and **Hidden** status. It is staged under `desktop-privacy@ajxtech/screenshot.png`.
 
 For a future authorized submission, stage the following under the Spices applets checkout:
 
@@ -70,4 +70,4 @@ desktop-privacy@ajxtech/
 
 Copy the applet payload and MIT notice from this project. Use a Spices-specific README that explains how to use the applet and keep the runtime fully self-contained. The validator also checks metadata UUID matching, ASCII metadata, reserved keys and translation file placement. Run `./validate-spice desktop-privacy@ajxtech` from the Spices checkout, review the code against the current repository guidance, and open a pull request only with authorization. [Spices review guidance](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/.github/copilot-instructions.md).
 
-The separate local staging checkout contains the listing, tagged runtime, license, and pull request draft. The official validator passed on a temporary copy with the new full-desktop PNG. The visual review confirmed the applet’s hidden state and found third-party launcher artwork on the panel. Submission awaits a tighter capture, a UUID availability check and validation against a fresh upstream checkout, and approval to submit.
+The separate local staging checkout contains the listing, tagged runtime, license, reviewed screenshot, and pull request draft. The official validator passed on the completed directory. Submission awaits a UUID availability check and validation against a fresh upstream checkout, and approval to submit.
