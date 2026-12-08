@@ -1,4 +1,16 @@
 /dist/
-/docs/screenshots/
+/docs/PROJECT_STATUS.md
+/docs/DISCOVERABILITY.md
+/docs/RELEASING-public-checkout.md
+private/
+account-records/
+screenshots/
+screenshot.png
+*.bundle
+*.zip
+*.zip.sha256
+.aws/
+.env
+.env.*
 __pycache__/
 *.py[cod]
