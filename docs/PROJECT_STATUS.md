@@ -179,3 +179,8 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 - Reviewed the current Spices submission guide, contribution rules, review guidance, and validator. The staged listing uses `desktop-privacy@ajxtech` and the confirmed author handle `ajxtechofficial`. The MIT notice accompanies the installed payload. Its code, metadata, settings schema, and original icons match the GitHub tag byte for byte.
 - The staged payload passed JavaScript syntax, Gio visibility, and applet controller checks. The official validator succeeded on a disposable copy with a test PNG and reported the missing capture in the actual staging directory. The staging checkout contains no test or private screenshot.
 - Prepared copyright-safe capture instructions, the PR title and body, and commands for the owner’s normal terminal. The real screenshot, fresh upstream UUID check and validation, and submission approval remain outstanding. The compatibility record still applies. [Unverified compatibility](TESTING.md#unverified-compatibility)
+
+## 2026-12-09 · Cinnamon Spices screenshot review
+
+- Reviewed a new 1920 × 1080 PNG. It shows the crossed-out eye and **Hidden** label on a plain desktop. The file contains no personal filenames, account details, or identifying metadata. The full-width panel includes third-party launcher artwork and the clock.
+- The official validator passed on a temporary copy. The original capture was preserved and kept outside the submission directory. The final capture needs to show the applet without the unrelated panel artwork. The upstream UUID check and approval to submit remain outstanding.
