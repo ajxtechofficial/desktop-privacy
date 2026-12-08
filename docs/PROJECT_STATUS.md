@@ -23,7 +23,7 @@ Asad Bilal approved the MIT License for 1.0.0. The earlier 22-file MIT verificat
 - **Clean-account ZIP acceptance (01–03 and part of 04–07 and 20–21).** Verify installation, first panel add, initial state, first-run defaults, runtime logs, and removal using the final ZIP in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Panel keyboard navigation and actual multi-monitor compatibility (parts of 10 and 16).** Verify keyboard focus and activation on the panel, and icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other versions of Mint, Cinnamon, or Nemo, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Distribution.** GitHub release work needs an authorized remote and approval to tag, push and publish. A Cinnamon Spices submission also needs a confirmed GitHub author handle, a cleared screenshot, staging of its submission files, and official validation. Publication is on hold. See the [release procedure](RELEASING.md).
+- **Cinnamon Spices.** A submission needs a cleared screenshot, staged submission files, official validation, and owner approval to open the pull request. See the [release procedure](RELEASING.md#cinnamon-spices-submission).
 
 ## 2026-12-08 00:56 +05:00 · Phase 0 · Read-only environment audit
 
@@ -168,3 +168,8 @@ The owner reported the additional live passes in the acceptance checklist. Recor
 - **Target.** Asad Bilal approved publication of Desktop Privacy 1.0.0 to the public GitHub repository `ajxtechofficial/desktop-privacy`. The local `v1.0.0` tag identifies the reviewed release snapshot.
 - **Verification.** The public checkout and release ZIP passed the final privacy and license review, the isolated verification suite, and checksum and archive integrity checks. The private development bundle matched its recorded checksum.
 - **Publication status.** GitHub CLI selected the requested account, but its API connection failed. The account login and repository name availability could not be verified. Repository creation, push, release creation, and public download verification remain pending.
+
+## 2026-12-08 · GitHub publication confirmed by the owner
+
+- Asad Bilal confirmed that `ajxtechofficial/desktop-privacy` is public and contains the reviewed source, the pushed `v1.0.0` tag, and the published release. He confirmed that both release assets were uploaded and that the local checksum passed. [GitHub repository](https://github.com/ajxtechofficial/desktop-privacy) · [v1.0.0 release](https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0)
+- Added the public installation links and verified the local release assets and private bundle against their existing checksums. The public documentation update leaves the release tag and assets in place. The public checkout excludes the private screenshots and development bundle.

@@ -4,6 +4,8 @@ Desktop Privacy is a Linux Mint Cinnamon applet that hides desktop icons with on
 
 Version 1.0.0 by Asad Bilal · Applet ID `desktop-privacy@ajxtech`
 
+[GitHub repository](https://github.com/ajxtechofficial/desktop-privacy) · [v1.0.0 release](https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0)
+
 ## Features
 
 - Left-click to hide or restore Nemo desktop icons. The eye icon and tooltip follow Cinnamon’s Desktop settings.
@@ -20,6 +22,8 @@ Live panel keyboard navigation, icon placement and restoration with multiple con
 The applet runs inside Cinnamon. The installer uses Bash, Python 3, `gsettings`, `flock` and standard file utilities included with the target Mint version. Installation and use work offline under your normal user account.
 
 ## Install
+
+[Download the installation ZIP](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip) and [its SHA-256 checksum](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256). Before extracting, keep both files in the same directory and run `sha256sum -c desktop-privacy-1.0.0.zip.sha256` there.
 
 From the source directory or the extracted `desktop-privacy-1.0.0` release ZIP, run the installer as your regular user.
 

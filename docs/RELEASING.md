@@ -11,7 +11,7 @@ The latest live run confirmed native About and Remove, hidden state after panel 
 - **Clean-account acceptance.** Install the final verified ZIP, check initial state and first-run defaults, review the Cinnamon journal, and verify removal in a fresh Cinnamon account. [Clean-account procedure](TESTING.md#clean-account-zip-installation)
 - **Outstanding desktop checks.** Panel keyboard navigation and actual multi-monitor compatibility remain unverified. Check icon placement and layout restoration with multiple connected displays. [Manual acceptance checklist](TESTING.md#manual-acceptance-on-cinnamon)
 - **Platform coverage.** Wayland, other Mint, Cinnamon, and Nemo versions, and other desktop environments remain unverified. [Compatibility record](TESTING.md#unverified-compatibility)
-- **Distribution.** GitHub publication requires an authorized repository and owner approval. The separate Cinnamon Spices submission has its own requirements below.
+- **Cinnamon Spices.** The Spices submission has its own requirements below.
 
 ## License audit
 
@@ -38,9 +38,11 @@ The GitHub checkout begins with a reviewed 1.0.0 snapshot. Its history and relea
 
 The ZIP includes the applet, original applet icons, MIT notice, Bash commands, documentation, and test files. The archive opens into `desktop-privacy-1.0.0/`. For standalone distribution, copy `LICENSE` alongside the files from `applet/desktop-privacy@ajxtech/`.
 
-## GitHub release workflow
+## GitHub release
 
-With authorization and an existing project remote, confirm CI and the local worktree are clean. Create the annotated `v1.0.0` tag on the verified release commit, then push the authorized branch and tag to the project remote. On GitHub open **Releases → Draft a new release**, select `v1.0.0`, use the changelog as release notes, and attach the ZIP and its checksum. Review the resulting draft, then publish only with explicit approval. [GitHub release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
+On 2026-12-08, Asad Bilal confirmed that the public repository, reviewed source, annotated `v1.0.0` tag, and release were published. He confirmed both asset uploads and local checksum verification. [GitHub repository](https://github.com/ajxtechofficial/desktop-privacy) · [v1.0.0 release](https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0)
+
+The published tag identifies the 1.0.0 source snapshot. Subsequent documentation changes belong on the main branch. [Installation ZIP](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip) · [SHA-256 checksum](https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256)
 
 ## Cinnamon Spices submission
 
