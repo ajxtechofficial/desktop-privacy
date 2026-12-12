@@ -34,10 +34,13 @@ jobs:
             site/LICENSE \
             site/index.html \
             site/styles.css \
+            site/site.js \
             site/robots.txt \
             site/sitemap.xml \
             site/googlec7d634ec5324414e.html \
             site/assets/icon.png \
+            site/assets/shoreline.webp \
+            site/assets/shoreline-896.webp \
             site/assets/visible-symbolic.svg \
             site/assets/hidden-symbolic.svg \
             site/assets/social-card.png |

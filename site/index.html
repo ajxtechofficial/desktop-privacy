@@ -1,170 +1,767 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Desktop Privacy | Hide desktop icons on Linux Mint Cinnamon</title>
-  <meta name="description" content="Hide and restore Nemo desktop icons in one click on Linux Mint Cinnamon. Download the free Desktop Privacy applet for screen recordings and screen sharing.">
-  <link rel="canonical" href="https://ajxtechofficial.github.io/desktop-privacy/">
-  <meta name="theme-color" content="#101915">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Desktop Privacy">
-  <meta property="og:title" content="Desktop Privacy for Linux Mint Cinnamon">
-  <meta property="og:description" content="Hide and restore Nemo desktop icons in one click before recording or sharing your screen.">
-  <meta property="og:url" content="https://ajxtechofficial.github.io/desktop-privacy/">
-  <meta property="og:image" content="https://ajxtechofficial.github.io/desktop-privacy/assets/social-card.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Desktop Privacy applet icon and the text Hide desktop icons in one click">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://ajxtechofficial.github.io/desktop-privacy/#software",
-    "name": "Desktop Privacy",
-    "description": "A Linux Mint Cinnamon panel applet that hides and restores Nemo desktop icons.",
-    "url": "https://ajxtechofficial.github.io/desktop-privacy/",
-    "image": "https://ajxtechofficial.github.io/desktop-privacy/assets/icon.png",
-    "softwareVersion": "1.0.0",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Linux Mint with Cinnamon and Nemo",
-    "softwareRequirements": "Cinnamon 6.6 or newer and a compatible, writable Nemo desktop-layout setting.",
-    "downloadUrl": "https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip",
-    "releaseNotes": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0",
-    "license": "https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE",
-    "author": {
-      "@type": "Person",
-      "name": "Asad Bilal"
-    },
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": 0,
-      "priceCurrency": "USD",
-      "url": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0"
-    }
-  }
-  </script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="assets/icon.png" width="36" height="36" alt="">
-        <span>Desktop Privacy</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#install">Install</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="platform">Linux Mint Cinnamon applet</p>
-        <h1 id="hero-title">Hide desktop icons <span>in one click.</span></h1>
-        <p class="intro">Keep desktop filenames out of screen recordings and screen shares. Click the panel eye icon to hide Nemo desktop icons, then click it again to restore the previous layout.</p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip">Download v1.0.0</a>
-          <a class="button secondary" href="https://github.com/ajxtechofficial/desktop-privacy">View source</a>
-        </div>
-        <p class="hero-note">Free and open source under the MIT License.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desktop Privacy | Hide desktop icons on Linux Mint Cinnamon</title>
+    <meta
+      name="description"
+      content="Hide and restore Nemo desktop icons in one click on Linux Mint Cinnamon. Download the free Desktop Privacy applet for screen recordings and screen sharing."
+    />
+    <link rel="canonical" href="https://ajxtechofficial.github.io/desktop-privacy/" />
+    <meta name="theme-color" content="#f8f7ef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desktop Privacy" />
+    <meta property="og:title" content="Desktop Privacy for Linux Mint Cinnamon" />
+    <meta
+      property="og:description"
+      content="Hide and restore Nemo desktop icons in one click before recording or sharing your screen."
+    />
+    <meta property="og:url" content="https://ajxtechofficial.github.io/desktop-privacy/" />
+    <meta
+      property="og:image"
+      content="https://ajxtechofficial.github.io/desktop-privacy/assets/social-card.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Desktop Privacy for Linux Mint Cinnamon with its panel eye and an illustrated lake desktop"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": "https://ajxtechofficial.github.io/desktop-privacy/#software",
+        "name": "Desktop Privacy",
+        "description": "A Linux Mint Cinnamon panel applet that hides and restores Nemo desktop icons.",
+        "url": "https://ajxtechofficial.github.io/desktop-privacy/",
+        "image": "https://ajxtechofficial.github.io/desktop-privacy/assets/icon.png",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux Mint with Cinnamon and Nemo",
+        "softwareRequirements": "Cinnamon 6.6 or newer and a compatible, writable Nemo desktop-layout setting.",
+        "downloadUrl": "https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip",
+        "releaseNotes": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0",
+        "license": "https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE",
+        "author": {
+          "@type": "Person",
+          "name": "Asad Bilal"
+        },
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD",
+          "url": "https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0"
+        }
+      }
+    </script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol
+          id="i-download"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+        </symbol>
+        <symbol
+          id="i-down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 6l12 12M8 18h10V8" />
+        </symbol>
+        <symbol
+          id="i-external"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 18 18 6M6 6h12v12" />
+        </symbol>
+        <symbol
+          id="i-platform"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="4" width="20" height="14" rx="2" />
+          <path d="M2 14.5h20M8 21h8m-4-3v3" />
+        </symbol>
+        <symbol
+          id="i-github"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.54l-.02-2.07c-3.1.68-3.75-1.3-3.75-1.3-.5-1.28-1.23-1.62-1.23-1.62-1.02-.7.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.6 1.2 3.24.91.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.23-5.07-5.5 0-1.22.44-2.21 1.15-3-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.12 2.94.72.79 1.14 1.78 1.14 3 0 4.28-2.6 5.22-5.08 5.5.4.34.76 1.02.76 2.06l-.02 3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+          />
+        </symbol>
+        <symbol
+          id="i-book"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 5.2q5-1.6 9 1.2 4-2.8 9-1.2v14q-5-1.6-9 1.2-4-2.8-9-1.2Zm9 1.2v14" />
+        </symbol>
+        <symbol
+          id="i-copy"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M15 5V3H4v13h2" />
+        </symbol>
+        <symbol
+          id="i-menu"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol
+          id="i-info"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.5" />
+        </symbol>
+        <symbol
+          id="i-branch"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="7" cy="5" r="2" />
+          <circle cx="7" cy="19" r="2" />
+          <circle cx="18" cy="7" r="2" />
+          <path d="M7 7v10m0-4c6 0 11-1 11-4" />
+        </symbol>
+        <symbol
+          id="i-volume"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m3 9 4 0 5-4v14l-5-4H3zm13-2q5 5 0 10m2.7-12.5q7 7.5 0 15" />
+        </symbol>
+        <symbol
+          id="i-wifi"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 8.5a16 16 0 0 1 20 0M5.5 12a11 11 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0" />
+          <circle cx="12" cy="19" r="1" fill="currentColor" />
+        </symbol>
+        <symbol
+          id="i-panel-menu"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" stroke="none" />
+          <rect x="13" y="2" width="8" height="8" rx="1.5" fill="currentColor" stroke="none" />
+          <rect x="2" y="13" width="8" height="8" rx="1.5" fill="currentColor" stroke="none" />
+          <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol
+          id="i-panel-terminal"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="1" y="3" width="22" height="18" rx="2" fill="#38463f" stroke="#afbab0" />
+          <path d="m5.5 8 4 4-4 4m6 0h5" stroke="#e7ecdc" />
+        </symbol>
+        <symbol
+          id="i-panel-folder"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 5h8l2 3h10v12H2Z" fill="#7c9f8d" stroke="none" />
+          <path d="M1.6 9.5H22l-1 10H2Z" fill="#c0d8ba" stroke="none" />
+        </symbol>
+        <symbol
+          id="i-check"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m4 12 5 5L20 6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#main"
+          ><img src="assets/icon.png" alt="" width="34" height="34" /><span>Desktop Privacy</span></a
+        >
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#install">Install</a><a href="#compatibility">Compatibility</a><a href="#faq">FAQ</a
+          ><a class="source-link" href="https://github.com/ajxtechofficial/desktop-privacy"
+            ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github" /></svg>GitHub
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+          ></a>
+        </nav>
+        <details class="mobile-nav">
+          <summary>
+            Menu <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <a href="#install">Install</a><a href="#compatibility">Compatibility</a><a href="#faq">FAQ</a
+            ><a class="source-link" href="https://github.com/ajxtechofficial/desktop-privacy"
+              ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github" /></svg>GitHub
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+            ></a>
+          </nav>
+        </details>
       </div>
-      <figure class="states">
-        <div class="state-item">
-          <div class="state-icon"><img src="assets/visible-symbolic.svg" width="27" height="27" alt=""></div>
-          <div><strong>Visible</strong><span>Click to hide desktop icons</span></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow platform">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-platform" /></svg> Linux Mint
+            Cinnamon applet
+          </p>
+          <h1 id="hero-title">
+            <span>Hide desktop</span> <span>icons <em>in one click.</em></span>
+          </h1>
+          <p class="intro">
+            <span>Click the eye before you share your screen.</span>
+            <span>Click again to bring everything back.</span>
+          </p>
+          <div class="actions">
+            <a
+              class="download"
+              href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip"
+              ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download" /></svg>
+              Download v1.0.0 <span class="zip">ZIP</span></a
+            >
+            <a class="guide-link" href="#install"
+              ><span>Install<span class="guide-word"> guide</span></span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down" /></svg
+            ></a>
+          </div>
+          <p class="license-note">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-branch" /></svg> Free &amp;
+            open source <span aria-hidden="true">·</span>
+            <a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE">MIT License</a>
+          </p>
         </div>
-        <div class="state-item state-hidden">
-          <div class="state-icon"><img src="assets/hidden-symbolic.svg" width="27" height="27" alt=""></div>
-          <div><strong>Hidden</strong><span>Click to restore desktop icons</span></div>
+        <figure class="demo">
+          <div class="frame">
+            <div class="preview-bar">
+              <span class="preview-title"
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-platform" /></svg
+                >Interactive preview</span
+              ><span class="state"
+                ><i></i>Icons <span class="when-visible">visible</span
+                ><span class="when-hidden">hidden</span></span
+              >
+            </div>
+            <div class="desktop">
+              <img
+                class="wallpaper"
+                src="assets/shoreline.webp"
+                srcset="assets/shoreline-896.webp 896w, assets/shoreline.webp 1672w"
+                sizes="(max-width: 40rem) calc(100vw - 2.5rem), (max-width: 57rem) min(44.5rem, 100vw - 3.5rem), (min-width: 94rem) 48rem, 54vw"
+                alt=""
+                width="1672"
+                height="941"
+                fetchpriority="high"
+              />
+              <ul class="files" id="preview-files" aria-label="Simulated desktop files">
+                <li>
+                  <svg
+                    viewBox="0 0 52 48"
+                    class="file-art"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12q0-2 2-2h14l5 5h21q2 0 2 2v23H3Z" fill="#c29455" stroke="#714f2f" />
+                    <path d="M6 18h38v17H6z" fill="#efe9c8" />
+                    <path
+                      d="M4 20h17l3-3h24q2 0 1.5 2L47 38q0 2-2 2H5q-2 0-2-2L2 22q0-2 2-2Z"
+                      fill="#e8b77d"
+                      stroke="#8f633b"
+                    />
+                    <path d="M8 23h10m8-3h17" stroke="#f8d7a0" stroke-width="1.5" /></svg
+                  ><span>Screenshots</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 52 48"
+                    class="file-art"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3h19l9 10v30H12q-2 0-2-2V5q0-2 2-2Z" fill="#f5f2dd" stroke="#4d5b52" />
+                    <path d="M12 4h3v37h-3Z" fill="#527d87" />
+                    <path d="M30 3v10h10" fill="#ced9ca" stroke="#84958a" />
+                    <g stroke="#527d87" stroke-width="1.25">
+                      <path d="M17 22h17m-17 4h12m-12 4h16m-16 4h10" />
+                    </g></svg
+                  ><span>Client notes.odt</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 52 48"
+                    class="file-art"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3h19l9 10v30H12q-2 0-2-2V5q0-2 2-2Z" fill="#f5f2dd" stroke="#4d5b52" />
+                    <path d="M12 4h3v37h-3Z" fill="#47765a" />
+                    <path d="M30 3v10h10" fill="#ced9ca" stroke="#84958a" />
+                    <g stroke="#47765a" stroke-width="1.25">
+                      <rect x="17" y="21" width="17" height="13" rx=".8" />
+                      <path d="M17 25h17m-17 4.5h17M23 21v13m5-13v13" />
+                    </g></svg
+                  ><span>Budget.ods</span>
+                </li>
+              </ul>
+            </div>
+            <div class="panel">
+              <span class="launchers" aria-hidden="true"
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-panel-menu" /></svg
+                ><i></i
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-panel-folder" /></svg
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-panel-terminal" /></svg
+              ></span>
+              <label class="eye-control">
+                <input
+                  id="preview-eye"
+                  type="checkbox"
+                  role="switch"
+                  aria-label="Hide desktop icons in the preview"
+                  aria-controls="preview-files"
+                  autocomplete="off"
+                />
+                <span class="eye-hint" aria-hidden="true"
+                  ><span class="when-visible">Try the eye</span
+                  ><span class="when-hidden">Restore icons</span>
+                  <svg viewBox="0 0 30 14">
+                    <path
+                      d="M1 10q11 4 25-5m-6-2 7 1.5-2.5 6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+                <span class="eye-key" aria-hidden="true"
+                  ><img
+                    class="when-visible"
+                    src="assets/visible-symbolic.svg"
+                    alt=""
+                    width="24"
+                    height="24" /><img
+                    class="when-hidden"
+                    src="assets/hidden-symbolic.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                /></span>
+              </label>
+              <span class="tray" aria-hidden="true"
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wifi" /></svg
+                ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume" /></svg
+                ><span>10:24</span></span
+              >
+            </div>
+          </div>
+          <figcaption>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info" /></svg
+            ><span>Simulated desktop. Windows and notifications stay visible.</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="principles" aria-label="How Desktop Privacy works">
+        <ul class="wrap">
+          <li>
+            <svg
+              viewBox="0 0 52 48"
+              class="feature-art"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path fill="#e1e8cc" d="M5 17h18l4 4h17v18H5z" />
+              <path d="M7 18v-7h16l4 5h17v6M5 21h16l4-3h20l-3 20H6Z" />
+              <path d="M11 34h8m-6-4h3" />
+              <path fill="#f6f5e9" d="m34 28 4 4 7-9" />
+            </svg>
+            <div>
+              <h3>Files stay in place</h3>
+              <p>Keep using them in your file manager.</p>
+            </div>
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 52 48"
+              class="feature-art"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="8" width="36" height="26" rx="2" fill="#e1e8cc" />
+              <path d="M5 28h36M10 13h5v4h-5zm0 8h5v4h-5zm9-8h5v4h-5z" />
+              <path fill="#f5f4e8" d="M31 38a9 9 0 1 1 8 2" />
+              <path d="m31 32 .3 6.8-6-2" />
+            </svg>
+            <div>
+              <h3>Layout remembered</h3>
+              <p>A second click restores your arrangement.</p>
+            </div>
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 52 48"
+              class="feature-art"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m17 30-6 6H4" />
+              <path fill="#e1e8cc" d="m14 24 10-10 13 13-10 10q-3 3-6 0l-7-7q-3-3 0-6Z" />
+              <path d="m28 18 7-7m-1 13 7-7m-21 9 4 4m14-23 2-3m4 8 3-1" />
+            </svg>
+            <div>
+              <h3>Works offline</h3>
+              <p>No account, network calls or telemetry.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="install" tabindex="-1" class="manual wrap" aria-labelledby="install-title">
+        <div class="section-intro">
+          <p class="eyebrow">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book" /></svg> Installation
+            guide
+          </p>
+          <h2 id="install-title">
+            Install<br />
+            Desktop Privacy<span class="heading-stop">.</span>
+          </h2>
+          <p>
+            For Linux Mint with Cinnamon 6.6 or newer and Nemo managing the desktop with a writable layout
+            setting.
+          </p>
+          <a class="text-link" href="https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0"
+            >v1.0.0 release notes
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+          ></a>
         </div>
-        <figcaption>Panel icon states</figcaption>
-      </figure>
-    </section>
-
-    <section id="install" class="section wrap">
-      <h2>Install Desktop Privacy</h2>
-      <ol class="steps">
-        <li>
-          <h3>Download and verify</h3>
-          <p>Save the <a href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip">ZIP</a> and <a href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256">SHA-256 checksum</a> together and verify the download.</p>
-          <pre><code>sha256sum -c desktop-privacy-1.0.0.zip.sha256</code></pre>
-        </li>
-        <li>
-          <h3>Run the installer</h3>
-          <p>Extract the ZIP and open the extracted directory in a terminal. Run the installer as your regular user.</p>
-          <pre><code>./scripts/install.sh</code></pre>
-        </li>
-        <li>
-          <h3>Add it to the Cinnamon panel</h3>
-          <p>Open <strong>Menu → Preferences → Applets</strong>, select <strong>Desktop Privacy</strong>, and click <strong>Add (+)</strong>. The optional shortcut, status text, and notifications are available under <strong>Configure</strong>.</p>
-        </li>
-      </ol>
-      <p><a href="https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0">Release notes and downloads</a></p>
-    </section>
-
-    <section id="compatibility" class="section wrap">
-      <h2>Compatibility and testing</h2>
-      <dl class="compatibility">
-        <dt>Tested environment</dt>
-        <dd>Linux Mint 22.3, Cinnamon 6.6.9, Nemo 6.6.3, and X11.</dd>
-        <dt>Requirements</dt>
-        <dd>Cinnamon 6.6 or newer and Nemo with a compatible, writable desktop layout setting.</dd>
-        <dt>Unverified</dt>
-        <dd>Wayland, other Mint, Cinnamon, or Nemo versions, actual multi-monitor behavior, live panel keyboard navigation, and clean-account ZIP installation.</dd>
-        <dt>Cinnamon Spices</dt>
-        <dd>Submitted. Maintainer approval is pending. <a href="https://github.com/linuxmint/cinnamon-spices-applets/pull/9432">Track pull request #9432</a>.</dd>
-      </dl>
-      <p><a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/docs/TESTING.md#unverified-compatibility">Read the test record</a></p>
-    </section>
-
-    <section id="faq" class="section wrap">
-      <h2>Frequently asked questions</h2>
-      <div class="questions">
-        <article>
-          <h3>Will hiding icons delete my desktop files?</h3>
-          <p>No. Desktop Privacy changes Nemo’s desktop layout setting. Files and folders stay in place and remain accessible through the file manager.</p>
-        </article>
-        <article>
-          <h3>Does it hide windows or notifications in recordings?</h3>
-          <p>Desktop Privacy hides desktop icons only. Windows, notifications, and other visible content can still appear. Check your capture preview before sharing.</p>
-        </article>
-        <article>
-          <h3>Can I hide desktop icons with a keyboard shortcut?</h3>
-          <p>Yes. Right-click the applet, open <strong>Configure</strong>, and assign an available combination to <strong>Toggle desktop icons</strong>. The shortcut starts unassigned.</p>
-        </article>
-        <article>
-          <h3>Does Desktop Privacy work offline?</h3>
-          <p>Yes. Once the ZIP is downloaded, installation and use work offline on a compatible Cinnamon system. The applet does not send telemetry.</p>
-        </article>
-        <article>
-          <h3>Why does the applet show a warning icon?</h3>
-          <p>Hover over the panel icon for the reason. Check that Nemo manages the desktop, Nemo desktop autostart is enabled, and the desktop layout setting is writable.</p>
-        </article>
-        <article>
-          <h3>How do I restore icons after removing the applet?</h3>
-          <p>Choose a visible layout in <strong>System Settings → Desktop</strong> or run the command below in your Cinnamon session to show icons on the primary display.</p>
-          <pre><code>gsettings set org.nemo.desktop desktop-layout "'true::false'"</code></pre>
-        </article>
+        <ol class="steps">
+          <li>
+            <div class="step-content">
+              <h3>Download and verify</h3>
+              <p>
+                Save the
+                <a
+                  href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip"
+                  >v1.0.0 ZIP</a
+                >
+                and its
+                <a
+                  href="https://github.com/ajxtechofficial/desktop-privacy/releases/download/v1.0.0/desktop-privacy-1.0.0.zip.sha256"
+                  >SHA-256 checksum</a
+                >
+                in the same folder. Open a terminal there and check the archive.
+              </p>
+              <div class="command">
+                <pre><code>sha256sum -c desktop-privacy-1.0.0.zip.sha256</code></pre>
+                <button type="button" class="copy" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy" /></svg
+                  ><span class="copy-label">Copy</span><span class="sr-only"> verification command</span></button
+                ><span class="copy-status" role="status"></span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-content">
+              <h3>Extract the ZIP</h3>
+              <p>After the check returns <strong>OK</strong>, unpack the release and enter its folder.</p>
+              <div class="command">
+                <pre><code>unzip desktop-privacy-1.0.0.zip
+cd desktop-privacy-1.0.0</code></pre>
+                <button type="button" class="copy" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy" /></svg
+                  ><span class="copy-label">Copy</span><span class="sr-only"> extraction commands</span></button
+                ><span class="copy-status" role="status"></span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-content">
+              <h3>Run the installer</h3>
+              <p>Use your regular Cinnamon account. Installation is local to your user.</p>
+              <div class="command">
+                <pre><code>./scripts/install.sh</code></pre>
+                <button type="button" class="copy" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy" /></svg
+                  ><span class="copy-label">Copy</span><span class="sr-only"> installer command</span></button
+                ><span class="copy-status" role="status"></span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-content">
+              <h3>Add the eye to your panel</h3>
+              <p>
+                Open <strong>Menu → Preferences → Applets</strong>. Select <strong>Desktop Privacy</strong> in
+                the installed list and click <strong>Add (+)</strong>. The eye is ready to use.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section id="compatibility" tabindex="-1" class="compatibility" aria-labelledby="compat-title">
+        <div class="manual wrap">
+          <div class="section-intro">
+            <h2 id="compat-title">Compatibility<span class="heading-stop">.</span></h2>
+            <p>Check your desktop environment before installing.</p>
+            <a
+              class="text-link"
+              href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/docs/TESTING.md"
+              >Read the test record
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+            ></a>
+          </div>
+          <dl class="specs">
+            <div>
+              <dt>Requirements</dt>
+              <dd>
+                Cinnamon 6.6 or newer, with Nemo managing the desktop and a compatible, writable
+                <code>org.nemo.desktop</code> <code>desktop-layout</code> setting.
+              </dd>
+            </div>
+            <div>
+              <dt>Tested on</dt>
+              <dd><strong>Linux Mint 22.3 on X11</strong><br />Cinnamon 6.6.9 and Nemo 6.6.3.</dd>
+            </div>
+            <div>
+              <dt>Unverified</dt>
+              <dd>
+                Wayland, other Mint, Cinnamon or Nemo versions, other desktop environments, multi-monitor
+                rendering and restoration, live panel keyboard navigation, and clean-account ZIP installation.
+              </dd>
+            </div>
+            <div>
+              <dt>Cinnamon Spices</dt>
+              <dd>
+                Submitted. Maintainer approval is pending.
+                <a href="https://github.com/linuxmint/cinnamon-spices-applets/pull/9432"
+                  >Track submission #9432
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+                ></a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="faq" tabindex="-1" class="manual wrap faq" aria-labelledby="faq-title">
+        <div class="section-intro">
+          <h2 id="faq-title">
+            Frequently asked<br />
+            questions<span class="heading-stop">.</span>
+          </h2>
+          <a class="text-link" href="https://github.com/ajxtechofficial/desktop-privacy/issues"
+            >Report an issue
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+          ></a>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              What happens to my files?<span class="disclosure-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="answer">
+              <p>
+                Desktop Privacy changes Nemo’s desktop layout setting. Your files, folders and shortcuts stay
+                where they are and remain accessible in the file manager. The applet does not read their
+                contents.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              What can people still see when I share my screen?<span
+                class="disclosure-mark"
+                aria-hidden="true"
+              ></span>
+            </summary>
+            <div class="answer">
+              <p>
+                Open windows, notifications, file pickers and everything else in your capture area stay
+                visible. Check your recording preview before going live. Hiding icons provides visual privacy
+                only.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Can I use a keyboard shortcut?<span class="disclosure-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="answer">
+              <p>
+                Right-click the eye and choose <strong>Configure → Toggle desktop icons</strong>. Press an
+                available combination, such as <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>. The shortcut
+                starts unassigned. Optional notifications and panel status text also start off.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Does it work offline?<span class="disclosure-mark" aria-hidden="true"></span></summary>
+            <div class="answer">
+              <p>
+                Yes. Once you have the ZIP and checksum, you can install and use the applet offline. It runs
+                inside Cinnamon and sends no telemetry.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Why is there a warning icon on my panel?<span class="disclosure-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="answer">
+              <p>
+                Hover over the warning for the reason. Check that Nemo manages your desktop, its desktop
+                autostart setting is enabled, and its desktop layout setting is available and writable.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              How do I restore icons after removing the applet?<span
+                class="disclosure-mark"
+                aria-hidden="true"
+              ></span>
+            </summary>
+            <div class="answer">
+              <p>
+                Nemo keeps its current layout when you remove the applet. To bring icons back, choose a
+                visible layout in <strong>System Settings → Desktop</strong>. To restore them on the primary
+                display, run this in your Cinnamon session as your regular user.
+              </p>
+              <div class="command">
+                <pre><code>gsettings set org.nemo.desktop desktop-layout "'true::false'"</code></pre>
+                <button type="button" class="copy" hidden>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy" /></svg
+                  ><span class="copy-label">Copy</span><span class="sr-only"> restore command</span></button
+                ><span class="copy-status" role="status"></span>
+              </div>
+              <p>
+                For all displays, replace <code>true::false</code> with <code>true::true</code> inside the
+                same quotes.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" href="#main"
+            ><img src="assets/icon.png" alt="" width="34" height="34" /><span>Desktop Privacy</span></a
+          ><span class="author">By Asad Bilal</span>
+        </div>
+        <nav aria-label="Project links">
+          <a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE">MIT License</a
+          ><a href="https://github.com/ajxtechofficial/desktop-privacy/releases/tag/v1.0.0">Release notes</a
+          ><a href="https://github.com/ajxtechofficial/desktop-privacy"
+            >GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external" /></svg
+          ></a>
+        </nav>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>Desktop Privacy by Asad Bilal</span>
-      <div>
-        <a href="https://github.com/ajxtechofficial/desktop-privacy/blob/v1.0.0/LICENSE">MIT License</a>
-        <a href="https://github.com/ajxtechofficial/desktop-privacy/issues">Report an issue</a>
-      </div>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>
