@@ -36,7 +36,7 @@ fi
 
 if "$installed" || "$purge"; then
     if enabled=$(gsettings get org.cinnamon enabled-applets 2>/dev/null); then
-        [[ $enabled != *":$UUID:"* ]] ||
+        [[ $enabled != *":$UUID:"* && $enabled != *":!$UUID:"* ]] ||
             die 'Desktop Privacy is still active. Remove it from the Cinnamon panel, then run this command again.'
     else
         printf 'Cinnamon panel state is unavailable. Remove Desktop Privacy from the panel if present.\n' >&2

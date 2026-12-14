@@ -13,7 +13,7 @@ Desktop Privacy runs inside Cinnamon as a single panel applet. The applet’s ru
 | `false::true` | Other displays only |
 | `false::false` | Hidden on all displays |
 
-Every action reads the current GSettings value and writability. Before hiding, the applet saves the current visible layout as a generic Cinnamon preference. After requesting a change, it checks acceptance and synchronizes Gio once to read back the backend’s effective layout. An already hidden state restores the saved visible layout or the primary-only default. Nemo’s persisted value is the only visibility state. The stored restoration layout is a previous monitor preference. The applet observes external layout, autostart and writability changes and updates its UI from fresh settings reads. External and applet writes use GSettings’ normal last-write behavior.
+Every action reads the current GSettings value and writability. Before hiding, the applet saves the current visible layout as a generic Cinnamon preference. If saving the layout fails, the icons stay visible. After a write, the applet checks acceptance and reads the effective GSettings value. Gio handles disk persistence asynchronously. An already hidden state restores the saved visible layout or the primary-only default. Nemo’s persisted value is the only visibility state. The stored restoration layout is a previous monitor preference. The applet observes external layout, autostart and writability changes and updates its UI from fresh settings reads. External and applet writes use GSettings’ normal last-write behavior.
 
 ## Cinnamon integration
 
@@ -22,6 +22,12 @@ Every action reads the current GSettings value and writability. Before hiding, t
 `Settings.AppletSettings` binds the status text, notification switch, optional shortcut and remembered monitor layout. Cinnamon owns the preference JSON under `${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/spices/desktop-privacy@ajxtech/`. Its native reset restores the schema defaults, and the running applet uses the cleared monitor layout on its next restore action. The applet uses `Main.keybindingManager` for registration and replacement and ignores repeated key events from Muffin. `Main.notify` is used only for opted-in, confirmed applet actions. Notifications are separate from Nemo signals, so changing the layout elsewhere only refreshes the panel.
 
 On removal, the applet releases any registered hotkey, finalizes its Cinnamon settings, disconnects the key handler and removes the Gio signals. Cleanup performs no layout write. The applet uses no timers, monitoring process, file operations against the desktop directory, or extra runtime executable.
+
+## Translation
+
+Cinnamon binds the applet UUID to the user locale directory when it loads the applet. The controller uses Cinnamon’s applet translator, and the Nemo adapter looks up its diagnostics in the same domain. The template under `applet/desktop-privacy@ajxtech/po/` includes panel text, notifications, metadata and visible settings. English is the fallback.
+
+Regenerate the template with `cinnamon-xlet-makepot applet/desktop-privacy@ajxtech` from the repository root. The Cinnamon extraction tool uses GNU gettext and Python polib. Translators can place a language’s PO file alongside the template and use `cinnamon-xlet-makepot --install applet/desktop-privacy@ajxtech` to test the compiled catalog locally.
 
 ## Installation architecture
 

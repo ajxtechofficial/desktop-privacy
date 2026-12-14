@@ -1,5 +1,8 @@
+imports.gi.versions.Clutter = '0';
 const {Atk, Clutter, Gio, GLib} = imports.gi;
 const Params = imports.misc.params;
+// Cinnamon installs this formatter during shell initialization.
+String.prototype.format = imports.format.format;
 const visibility = imports.visibility;
 
 function equal(actual, expected, message) {
@@ -42,6 +45,7 @@ class TextIconApplet {
             toggle: () => this.menuOpened = !this.menuOpened,
         };
     }
+    _(message) { return imports.gettext.dgettext('desktop-privacy@ajxtech', message); }
     finalizeContextMenu() {
         this.context_menu_item_about = {label: {set_text: text => this.about = text}};
     }
@@ -61,26 +65,45 @@ const [, schemaBytes] = GLib.file_get_contents(`${directory}/settings-schema.jso
 const schema = JSON.parse(new TextDecoder().decode(schemaBytes));
 const preferences = Object.fromEntries(Object.entries(schema).map(([key, setting]) => [key, setting.default]));
 let activeSettings;
+let rejectBinding = '';
+let failPreferenceWrites = false;
+const errors = [];
 class AppletSettings {
     constructor(applet) {
         this.applet = applet;
         this.isReady = true;
         this.callbacks = new Map();
+        this.properties = [];
         activeSettings = this;
     }
     bind(key, property, callback) {
+        if (key === rejectBinding)
+            return false;
+        this.properties.push(property);
         Object.defineProperty(this.applet, property, {
             get: () => preferences[key],
-            set: value => preferences[key] = value,
+            set: value => {
+                if (preferences[key] === value)
+                    return;
+                preferences[key] = value;
+                if (failPreferenceWrites)
+                    throw new Error('Unable to write preferences');
+            },
             configurable: true,
         });
         this.callbacks.set(key, callback);
+        return true;
     }
     getValue(key) { return preferences[key]; }
     setValue(key, value) { preferences[key] = value; this.callbacks.get(key)?.call(this.applet); }
-    finalize() { this.callbacks.clear(); activeSettings = null; }
+    finalize() {
+        for (const property of this.properties)
+            delete this.applet[property];
+        this.callbacks.clear();
+        activeSettings = null;
+    }
 }
-const load = new Function('imports', 'require', `${new TextDecoder().decode(bytes)}; return main;`);
+const load = new Function('imports', 'require', 'global', `${new TextDecoder().decode(bytes)}; return main;`);
 const native = new Gio.Settings({schema_id: 'org.nemo.desktop'});
 const hotkeys = new Map();
 const notifications = [];
@@ -102,10 +125,11 @@ const ui = {
     popupMenu: {PopupMenuItem: MenuItem},
     settings: {AppletSettings},
 };
-const repeated = 4;
+const repeated = Clutter.EventFlags.FLAG_REPEATED;
+equal(typeof Clutter.Event.prototype.get_flags, 'function', 'Muffin event flags accessor');
+equal(typeof Clutter.get_current_event, 'function', 'Muffin current event accessor');
 let currentEvent = null;
 const testClutter = Object.create(Clutter, {
-    EventFlags: {value: {FLAG_REPEATED: repeated}},
     get_current_event: {value: () => currentEvent},
 });
 function dispatchShortcut(callback, flags, stageDispatch = false) {
@@ -119,13 +143,19 @@ function dispatchShortcut(callback, flags, stageDispatch = false) {
         currentEvent = null;
     }
 }
-const main = load({gi: {Atk, GLib, Clutter: testClutter}, ui}, () => visibility);
+const testImports = {gi: {Atk, GLib, Clutter: testClutter}, ui};
+const logger = {logError: (message, error) => errors.push([message, error])};
+const main = load(testImports, () => visibility, logger);
 const applet = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 1);
 applet.finalizeContextMenu();
 applet.on_applet_added_to_panel();
 
+const originalSettings = activeSettings;
+applet.on_applet_added_to_panel();
+equal(activeSettings, originalSettings, 'Repositioning a live applet keeps its settings and subscriptions');
+
 equal(applet.tooltip, 'Desktop icons visible — click to hide', 'Initial tooltip');
-equal(applet.accessibleName, applet.tooltip, 'Accessible description follows state');
+equal(applet.accessibleName, 'Desktop icons visible · Hide desktop icons', 'Accessible name gives state and action');
 equal(applet.role, Atk.Role.PUSH_BUTTON, 'Accessible button role');
 equal(applet.focusable, true, 'Actor is focusable');
 equal(applet.about, 'About Desktop Privacy', 'Native about label');
@@ -152,6 +182,17 @@ applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Return});
 equal(native.get_string('desktop-layout'), 'false::false', 'Enter toggles while focused');
 applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Menu});
 equal(applet.menuOpened, true, 'Menu key opens context menu');
+function releaseKey(symbol, state = 0) {
+    return applet.keyHandler(null, {get_key_symbol: () => symbol, get_state: () => state});
+}
+equal(releaseKey(Clutter.KEY_F10), Clutter.EVENT_PROPAGATE, 'Unmodified F10 propagates');
+equal(releaseKey(Clutter.KEY_Tab), Clutter.EVENT_PROPAGATE, 'Tab remains available to focus navigation');
+equal(releaseKey(Clutter.KEY_F10, Clutter.ModifierType.SHIFT_MASK), Clutter.EVENT_STOP, 'Shift+F10 handled');
+equal(applet.menuOpened, false, 'Shift+F10 toggles the context menu');
+equal(releaseKey(Clutter.KEY_space), Clutter.EVENT_STOP, 'Space handled');
+equal(native.get_string('desktop-layout'), 'true::false', 'Space restores icons');
+equal(releaseKey(Clutter.KEY_KP_Enter), Clutter.EVENT_STOP, 'Keypad Enter handled');
+equal(native.get_string('desktop-layout'), 'false::false', 'Keypad Enter hides icons');
 
 native.set_string('desktop-layout', 'true::true');
 equal(applet.tooltip, 'Desktop icons visible — click to hide', 'External layout refreshes UI');
@@ -217,6 +258,55 @@ equal(native.get_string('desktop-layout'), 'true::false', 'Reset clears remember
 equal(notifications.length, notificationsAfterReset, 'Reset disables notifications');
 restored.on_applet_removed_from_panel();
 
+restored.on_applet_removed_from_panel();
+equal(errors.length, 0, 'Normal operation releases each resource once without errors');
+
+rejectBinding = 'restore-layout';
+const partial = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 3);
+partial.on_applet_added_to_panel();
+partial.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'true::false', 'Missing restore binding prevents hiding');
+equal(partial.tooltip, 'Could not save the previous monitor layout.', 'Save failure explained');
+equal(partial.menu[0].text.includes('Could not load'), true, 'Partial settings failure is visible');
+partial.on_applet_removed_from_panel();
+
+rejectBinding = '';
+const retry = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 4);
+retry.on_applet_added_to_panel();
+native.set_string('desktop-layout', 'false::true');
+failPreferenceWrites = true;
+retry.on_applet_clicked();
+retry.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'false::true', 'Persistent save failure keeps icons on other displays');
+equal(errors.some(([, error]) => error?.message === 'Unable to write preferences'), true, 'Save error logged');
+failPreferenceWrites = false;
+retry.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'false::false', 'Hide succeeds after a failed save is retried');
+retry.on_applet_clicked();
+equal(native.get_string('desktop-layout'), 'false::true', 'Retry preserves the original monitor layout');
+
+const settingsToRelease = activeSettings;
+const finalize = settingsToRelease.finalize;
+settingsToRelease.finalize = () => { throw new Error('Injected finalization failure'); };
+retry.on_applet_removed_from_panel();
+equal(retry.keyHandler, null, 'Keyboard released despite settings failure');
+equal(retry._visibility, null, 'Nemo signals released despite settings failure');
+settingsToRelease.finalize = finalize;
+retry.on_applet_removed_from_panel();
+equal(activeSettings, null, 'Failed cleanup can be retried');
+
 native.set_string('desktop-layout', 'true::true');
 equal(applet.tooltip, 'Desktop icons hidden — click to restore', 'Removed applet receives no further updates');
+let disconnected = false;
+class PartialWatcher {
+    watch() { throw new Error('Injected subscription failure'); }
+    destroy() { disconnected = true; }
+}
+const partialMain = load(testImports, () => ({DesktopVisibility: PartialWatcher}), logger);
+const unavailable = partialMain({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 5);
+unavailable.on_applet_added_to_panel();
+equal(disconnected, true, 'Failed subscription releases the partially initialized watcher');
+equal(unavailable.tooltip, 'Desktop Privacy unavailable — Injected subscription failure', 'Startup diagnostic');
+equal(unavailable.menu[1].sensitive, false, 'Failed subscription disables toggle action');
+unavailable.on_applet_removed_from_panel();
 print('Panel applet controller tests passed (mock Cinnamon UI and real in-memory Gio).');

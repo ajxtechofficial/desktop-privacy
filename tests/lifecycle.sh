@@ -43,6 +43,20 @@ printf 'Synthetic fixture text\n' > "$HOME/Desktop/test folder/example.txt"
 ln -s -- 'test folder/example.txt' "$HOME/Desktop/example link"
 desktop_snapshot > "$scratch/original-desktop"
 
+gsettings set "$SCHEMA" "$LAYOUT_KEY" "'false::true'"
+cjs -I "$project/applet/$UUID" -c '
+    const visibility = new imports.visibility.DesktopVisibility();
+    visibility.toggle(null, () => {});
+    visibility.destroy();
+'
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'false::false'" ]]
+cjs -I "$project/applet/$UUID" -c '
+    const visibility = new imports.visibility.DesktopVisibility();
+    visibility.toggle("false::true", () => {});
+    visibility.destroy();
+'
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'false::true'" ]]
+
 printf '%s\n' '{"restore-layout":{"value":"true::true"}}' > "$current_config"
 printf '%s\n' '{"restore-layout":{"value":"false::true"}}' > "$legacy_config"
 cp -- "$current_config" "$scratch/original-config"
@@ -91,6 +105,9 @@ gsettings set org.cinnamon enabled-applets "['panel1:right:0:$UUID:10']"
 expect_failure "$uninstall_script"
 grep -Fq 'still active' "$scratch/error"
 [[ -f $TARGET_DIR/applet.js ]]
+gsettings set org.cinnamon enabled-applets "['panel1:right:0:!$UUID:10']"
+expect_failure "$uninstall_script" --purge
+grep -Fq 'still active' "$scratch/error"
 gsettings set org.cinnamon enabled-applets '[]'
 
 "$uninstall_script" >/dev/null
@@ -143,6 +160,21 @@ cp -- "$scratch/legacy-config" "$legacy_config"
 gsettings set "$SCHEMA" "$LAYOUT_KEY" "'false::false'"
 "$uninstall_script" --restore-icons >/dev/null
 [[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'true::false'" ]]
+
+gsettings set "$SCHEMA" "$LAYOUT_KEY" "'future-layout'"
+expect_failure "$uninstall_script" --restore-icons
+grep -Fq 'unrecognized' "$scratch/error"
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'future-layout'" ]]
+
+cp -- "$scratch/legacy-config" "$legacy_config"
+printf '%s\n' '{"restore-layout":{"value":""}}' > "$current_config"
+gsettings set "$SCHEMA" "$LAYOUT_KEY" "'false::false'"
+"$uninstall_script" --restore-icons >/dev/null
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'true::false'" ]]
+rm -- "$current_config"
+gsettings set "$SCHEMA" "$LAYOUT_KEY" "'false::false'"
+"$uninstall_script" --restore-icons >/dev/null
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'false::true'" ]]
 
 printf '{"uuid":"someone-else@example"}\n' > "$TARGET_DIR/metadata.json"
 expect_failure "$install_script"
