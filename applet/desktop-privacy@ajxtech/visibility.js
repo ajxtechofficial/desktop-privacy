@@ -52,10 +52,8 @@ var DesktopVisibility = class DesktopVisibility {
         else
             target = VISIBLE_LAYOUTS.includes(restoreLayout) ? restoreLayout : PRIMARY_LAYOUT;
 
-        // Give dconf a chance to finish the write before checking the effective value.
         if (!this._settings.set_string(LAYOUT_KEY, target))
             throw new Error('Could not change desktop icon visibility.');
-        Gio.Settings.sync();
 
         const result = this.read();
         if (result.layout !== target || result.visible === null)

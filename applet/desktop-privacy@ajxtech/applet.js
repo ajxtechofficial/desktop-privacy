@@ -7,6 +7,14 @@ const {DesktopVisibility} = require('./visibility');
 
 const SHORTCUT_NAME = 'desktop-privacy@ajxtech::toggle-desktop-icons';
 
+function releaseResource(description, release) {
+    try {
+        release();
+    } catch (error) {
+        global.logError(`Desktop Privacy could not release ${description}`, error);
+    }
+}
+
 class DesktopPrivacyApplet extends Applet.TextIconApplet {
     _init(metadata, orientation, panelHeight, instanceId) {
         super._init(orientation, panelHeight, instanceId);
@@ -14,6 +22,8 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
         this._settingsUuid = metadata.uuid;
         this._active = false;
         this._restoreLayout = null;
+        this._restoreBound = false;
+        this._keyboardSignal = 0;
         this._showStatusText = false;
         this._notifyOnToggle = false;
         this._shortcut = '';
@@ -30,7 +40,6 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
         this.set_show_label_in_vertical_panels(false);
         this.actor.set_can_focus(true);
         this.actor.set_accessible_role(Atk.Role.PUSH_BUTTON);
-        this._keyboardSignal = this.actor.connect('key-release-event', (_actor, event) => this._onKeyRelease(event));
 
         this._statusItem = new PopupMenu.PopupMenuItem('', {reactive: false});
         this._toggleItem = new PopupMenu.PopupMenuItem('Toggle desktop icons');
@@ -45,7 +54,13 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
     }
 
     on_applet_added_to_panel() {
+        if (this._active)
+            return;
         this._active = true;
+        this._startupProblem = '';
+        this._settingsProblem = '';
+        this._actionProblem = '';
+        this._keyboardSignal = this.actor.connect('key-release-event', (_actor, event) => this._onKeyRelease(event));
         try {
             this._visibility = new DesktopVisibility();
             this._visibility.watch(() => {
@@ -53,6 +68,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                 this._refresh();
             });
         } catch (error) {
+            global.logError('Desktop Privacy could not watch Nemo settings', error);
             this._visibility?.destroy();
             this._visibility = null;
             this._startupProblem = `Desktop Privacy unavailable — ${error.message}`;
@@ -68,12 +84,23 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                 throw new Error('Settings did not initialize');
 
             this._settings = settings;
-            settings.bind('restore-layout', '_restoreLayout');
-            settings.bind('show-status-text', '_showStatusText', this._refresh);
-            settings.bind('notify-on-toggle', '_notifyOnToggle');
-            settings.bind('toggle-shortcut', '_shortcut', this._updateShortcut);
-        } catch (_error) {
+            for (const [key, property, callback] of [
+                ['restore-layout', '_restoreLayout'],
+                ['show-status-text', '_showStatusText', this._refresh],
+                ['notify-on-toggle', '_notifyOnToggle'],
+                ['toggle-shortcut', '_shortcut', this._updateShortcut],
+            ]) {
+                if (settings.bind(key, property, callback)) {
+                    if (key === 'restore-layout')
+                        this._restoreBound = true;
+                } else {
+                    this._settingsProblem = 'Could not load Desktop Privacy preferences.';
+                    global.logError(`Desktop Privacy could not bind ${key}`);
+                }
+            }
+        } catch (error) {
             this._settingsProblem = 'Could not load Desktop Privacy preferences.';
+            global.logError('Desktop Privacy could not load preferences', error);
         }
     }
 
@@ -92,7 +119,8 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                         if (!(event?.get_flags() & Clutter.EventFlags.FLAG_REPEATED))
                             this.on_applet_clicked();
                     });
-            } catch (_error) {
+            } catch (error) {
+                global.logError('Desktop Privacy could not register the shortcut', error);
                 this._shortcutRegistered = false;
             }
             if (!this._shortcutRegistered)
@@ -109,10 +137,22 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
     }
 
     _rememberLayout(layout) {
+        if (!this._restoreBound)
+            throw new Error('Could not save the previous monitor layout.');
+
+        const previous = this._restoreLayout;
         try {
             this._restoreLayout = layout;
-        } catch (_error) {
-            this._settingsProblem = 'Could not save the previous monitor layout.';
+        } catch (error) {
+            // Cinnamon changes its in-memory value before saving. Roll it back
+            // so retrying the same layout will attempt another disk write.
+            try {
+                this._restoreLayout = previous;
+            } catch (rollbackError) {
+                global.logError('Desktop Privacy could not roll back the saved layout', rollbackError);
+            }
+            global.logError('Desktop Privacy could not save the monitor layout', error);
+            throw new Error('Could not save the previous monitor layout.');
         }
     }
 
@@ -125,6 +165,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
         try {
             result = this._visibility.toggle(this._restoreLayout, layout => this._rememberLayout(layout));
         } catch (error) {
+            global.logError('Desktop Privacy toggle failed', error);
             this._actionProblem = error.message;
         }
         this._refresh();
@@ -148,7 +189,8 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
     _readVisibility() {
         try {
             return this._visibility?.read() ?? {visible: null, problem: this._startupProblem};
-        } catch (_error) {
+        } catch (error) {
+            global.logError('Desktop Privacy could not read Nemo settings', error);
             return {visible: null, problem: 'Could not read the Nemo desktop settings.'};
         }
     }
@@ -186,12 +228,21 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
 
     on_applet_removed_from_panel() {
         this._active = false;
-        this._removeShortcut();
-        this._settings?.finalize();
-        this._settings = null;
-        this.actor.disconnect(this._keyboardSignal);
-        this._visibility?.destroy();
-        this._visibility = null;
+        this._restoreBound = false;
+        releaseResource('the hotkey', () => this._removeShortcut());
+        releaseResource('preferences', () => {
+            this._settings?.finalize();
+            this._settings = null;
+        });
+        releaseResource('the keyboard handler', () => {
+            if (this._keyboardSignal)
+                this.actor.disconnect(this._keyboardSignal);
+            this._keyboardSignal = 0;
+        });
+        releaseResource('Nemo settings', () => {
+            this._visibility?.destroy();
+            this._visibility = null;
+        });
     }
 }
 
