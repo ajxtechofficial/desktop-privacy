@@ -19,6 +19,8 @@ case ${1:-} in
     *) die 'Unexpected argument. See --help.' ;;
 esac
 
+# Message assertions use the English fallback even if a user catalog is installed.
+export LC_ALL=C LANGUAGE=C
 require_tools cjs python3 git gsettings
 applet_dir=$project/applet/$UUID
 validate_payload_paths "$applet_dir"

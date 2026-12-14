@@ -23,6 +23,12 @@ Every action reads the current GSettings value and writability. Before hiding, t
 
 On removal, the applet releases any registered hotkey, finalizes its Cinnamon settings, disconnects the key handler and removes the Gio signals. Cleanup performs no layout write. The applet uses no timers, monitoring process, file operations against the desktop directory, or extra runtime executable.
 
+## Translation
+
+Cinnamon binds the applet UUID to the user locale directory when it loads the applet. The controller uses Cinnamon’s applet translator, and the Nemo adapter looks up its diagnostics in the same domain. The template under `applet/desktop-privacy@ajxtech/po/` includes panel text, notifications, metadata and visible settings. English is the fallback.
+
+Regenerate the template with `cinnamon-xlet-makepot applet/desktop-privacy@ajxtech` from the repository root. The Cinnamon extraction tool uses GNU gettext and Python polib. Translators can place a language’s PO file alongside the template and use `cinnamon-xlet-makepot --install applet/desktop-privacy@ajxtech` to test the compiled catalog locally.
+
 ## Installation architecture
 
 `scripts/common.sh` defines the payload and recovery helpers. The installer stages only the required files, validates the applet identity, and rolls back failed updates without changing applet preference files. The uninstaller confirms ownership, removes only manifest files and preserves configuration by default. `--purge` and `--purge-config` remove only `desktop-privacy@ajxtech.json` from the applet’s current and legacy Cinnamon configuration directories, then remove the applet-specific directories if empty. The purge checks the file and its applet configuration path for symlinks before deletion. `--restore-icons` explicitly changes the Nemo desktop layout and runs before purge when combined. Both scripts serialize payload file operations on the local applets directory.

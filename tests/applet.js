@@ -1,5 +1,7 @@
 const {Atk, Clutter, Gio, GLib} = imports.gi;
 const Params = imports.misc.params;
+// Cinnamon installs this formatter during shell initialization.
+String.prototype.format = imports.format.format;
 const visibility = imports.visibility;
 
 function equal(actual, expected, message) {
@@ -42,6 +44,7 @@ class TextIconApplet {
             toggle: () => this.menuOpened = !this.menuOpened,
         };
     }
+    _(message) { return imports.gettext.dgettext('desktop-privacy@ajxtech', message); }
     finalizeContextMenu() {
         this.context_menu_item_about = {label: {set_text: text => this.about = text}};
     }
@@ -138,8 +141,9 @@ function dispatchShortcut(callback, flags, stageDispatch = false) {
         currentEvent = null;
     }
 }
-const main = load({gi: {Atk, GLib, Clutter: testClutter}, ui}, () => visibility,
-    {logError: (message, error) => errors.push([message, error])});
+const testImports = {gi: {Atk, GLib, Clutter: testClutter}, ui};
+const logger = {logError: (message, error) => errors.push([message, error])};
+const main = load(testImports, () => visibility, logger);
 const applet = main({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 1);
 applet.finalizeContextMenu();
 applet.on_applet_added_to_panel();
@@ -149,7 +153,7 @@ applet.on_applet_added_to_panel();
 equal(activeSettings, originalSettings, 'Repositioning a live applet keeps its settings and subscriptions');
 
 equal(applet.tooltip, 'Desktop icons visible — click to hide', 'Initial tooltip');
-equal(applet.accessibleName, applet.tooltip, 'Accessible description follows state');
+equal(applet.accessibleName, 'Desktop icons visible · Hide desktop icons', 'Accessible name gives state and action');
 equal(applet.role, Atk.Role.PUSH_BUTTON, 'Accessible button role');
 equal(applet.focusable, true, 'Actor is focusable');
 equal(applet.about, 'About Desktop Privacy', 'Native about label');
@@ -176,6 +180,17 @@ applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Return});
 equal(native.get_string('desktop-layout'), 'false::false', 'Enter toggles while focused');
 applet.keyHandler(null, {get_key_symbol: () => Clutter.KEY_Menu});
 equal(applet.menuOpened, true, 'Menu key opens context menu');
+function releaseKey(symbol, state = 0) {
+    return applet.keyHandler(null, {get_key_symbol: () => symbol, get_state: () => state});
+}
+equal(releaseKey(Clutter.KEY_F10), Clutter.EVENT_PROPAGATE, 'Unmodified F10 propagates');
+equal(releaseKey(Clutter.KEY_Tab), Clutter.EVENT_PROPAGATE, 'Tab remains available to focus navigation');
+equal(releaseKey(Clutter.KEY_F10, Clutter.ModifierType.SHIFT_MASK), Clutter.EVENT_STOP, 'Shift+F10 handled');
+equal(applet.menuOpened, false, 'Shift+F10 toggles the context menu');
+equal(releaseKey(Clutter.KEY_space), Clutter.EVENT_STOP, 'Space handled');
+equal(native.get_string('desktop-layout'), 'true::false', 'Space restores icons');
+equal(releaseKey(Clutter.KEY_KP_Enter), Clutter.EVENT_STOP, 'Keypad Enter handled');
+equal(native.get_string('desktop-layout'), 'false::false', 'Keypad Enter hides icons');
 
 native.set_string('desktop-layout', 'true::true');
 equal(applet.tooltip, 'Desktop icons visible — click to hide', 'External layout refreshes UI');
@@ -280,4 +295,16 @@ equal(activeSettings, null, 'Failed cleanup can be retried');
 
 native.set_string('desktop-layout', 'true::true');
 equal(applet.tooltip, 'Desktop icons hidden — click to restore', 'Removed applet receives no further updates');
+let disconnected = false;
+class PartialWatcher {
+    watch() { throw new Error('Injected subscription failure'); }
+    destroy() { disconnected = true; }
+}
+const partialMain = load(testImports, () => ({DesktopVisibility: PartialWatcher}), logger);
+const unavailable = partialMain({path: directory, uuid: 'desktop-privacy@ajxtech'}, 0, 24, 5);
+unavailable.on_applet_added_to_panel();
+equal(disconnected, true, 'Failed subscription releases the partially initialized watcher');
+equal(unavailable.tooltip, 'Desktop Privacy unavailable — Injected subscription failure', 'Startup diagnostic');
+equal(unavailable.menu[1].sensitive, false, 'Failed subscription disables toggle action');
+unavailable.on_applet_removed_from_panel();
 print('Panel applet controller tests passed (mock Cinnamon UI and real in-memory Gio).');

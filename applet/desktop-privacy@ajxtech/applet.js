@@ -42,7 +42,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
         this.actor.set_accessible_role(Atk.Role.PUSH_BUTTON);
 
         this._statusItem = new PopupMenu.PopupMenuItem('', {reactive: false});
-        this._toggleItem = new PopupMenu.PopupMenuItem('Toggle desktop icons');
+        this._toggleItem = new PopupMenu.PopupMenuItem('');
         this._toggleItem.connect('activate', () => this.on_applet_clicked());
         this._applet_context_menu.addMenuItem(this._statusItem);
         this._applet_context_menu.addMenuItem(this._toggleItem);
@@ -50,7 +50,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
 
     finalizeContextMenu() {
         super.finalizeContextMenu();
-        this.context_menu_item_about.label.set_text('About Desktop Privacy');
+        this.context_menu_item_about.label.set_text(this._('About Desktop Privacy'));
     }
 
     on_applet_added_to_panel() {
@@ -71,7 +71,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
             global.logError('Desktop Privacy could not watch Nemo settings', error);
             this._visibility?.destroy();
             this._visibility = null;
-            this._startupProblem = `Desktop Privacy unavailable — ${error.message}`;
+            this._startupProblem = this._('Desktop Privacy unavailable — %s').format(error.message);
         }
         this._loadPreferences();
         this._updateShortcut();
@@ -94,12 +94,12 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                     if (key === 'restore-layout')
                         this._restoreBound = true;
                 } else {
-                    this._settingsProblem = 'Could not load Desktop Privacy preferences.';
+                    this._settingsProblem = this._('Could not load Desktop Privacy preferences.');
                     global.logError(`Desktop Privacy could not bind ${key}`);
                 }
             }
         } catch (error) {
-            this._settingsProblem = 'Could not load Desktop Privacy preferences.';
+            this._settingsProblem = this._('Could not load Desktop Privacy preferences.');
             global.logError('Desktop Privacy could not load preferences', error);
         }
     }
@@ -124,7 +124,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                 this._shortcutRegistered = false;
             }
             if (!this._shortcutRegistered)
-                this._shortcutProblem = 'Could not register the shortcut. Try another key combination.';
+                this._shortcutProblem = this._('Could not register the shortcut. Try another key combination.');
         }
         this._refresh();
     }
@@ -138,7 +138,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
 
     _rememberLayout(layout) {
         if (!this._restoreBound)
-            throw new Error('Could not save the previous monitor layout.');
+            throw new Error(this._('Could not save the previous monitor layout.'));
 
         const previous = this._restoreLayout;
         try {
@@ -152,7 +152,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
                 global.logError('Desktop Privacy could not roll back the saved layout', rollbackError);
             }
             global.logError('Desktop Privacy could not save the monitor layout', error);
-            throw new Error('Could not save the previous monitor layout.');
+            throw new Error(this._('Could not save the previous monitor layout.'));
         }
     }
 
@@ -170,7 +170,7 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
         }
         this._refresh();
         if (result?.changed && this._notifyOnToggle)
-            Main.notify('Desktop Privacy', result.visible ? 'Desktop icons visible' : 'Desktop icons hidden');
+            Main.notify(this._('Desktop Privacy'), result.visible ? this._('Desktop icons visible') : this._('Desktop icons hidden'));
     }
 
     _onKeyRelease(event) {
@@ -191,8 +191,28 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
             return this._visibility?.read() ?? {visible: null, problem: this._startupProblem};
         } catch (error) {
             global.logError('Desktop Privacy could not read Nemo settings', error);
-            return {visible: null, problem: 'Could not read the Nemo desktop settings.'};
+            return {visible: null, problem: this._('Could not read the Nemo desktop settings.')};
         }
+    }
+
+    _presentation(visible) {
+        if (visible === null) {
+            return {
+                icon: 'unavailable', label: this._('Unavailable'),
+                status: this._('Desktop icon visibility unavailable'),
+                action: this._('Toggle desktop icons'),
+            };
+        }
+        if (visible) {
+            return {
+                icon: 'visible', label: this._('Visible'), status: this._('Desktop icons visible'),
+                action: this._('Hide desktop icons'), tooltip: this._('Desktop icons visible — click to hide'),
+            };
+        }
+        return {
+            icon: 'hidden', label: this._('Hidden'), status: this._('Desktop icons hidden'),
+            action: this._('Show desktop icons'), tooltip: this._('Desktop icons hidden — click to restore'),
+        };
     }
 
     _refresh() {
@@ -200,14 +220,8 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
             return;
 
         const {visible, problem} = this._readVisibility();
-        const status = visible === null ? 'Desktop icon visibility unavailable' :
-            visible ? 'Desktop icons visible' : 'Desktop icons hidden';
-        const action = visible === null ? 'Toggle desktop icons' :
-            visible ? 'Hide desktop icons' : 'Show desktop icons';
-        const label = visible === null ? 'Unavailable' : visible ? 'Visible' : 'Hidden';
-        const icon = visible === null ? 'unavailable' : visible ? 'visible' : 'hidden';
+        const {status, label, action, tooltip, icon} = this._presentation(visible);
         const issue = problem || this._actionProblem;
-        const tooltip = issue || `${status} — click to ${visible ? 'hide' : 'restore'}`;
         const statusDetails = [status, issue, this._settingsProblem, this._shortcutProblem].filter(Boolean).join(' · ');
 
         if (icon !== this._renderedIcon) {
@@ -215,8 +229,8 @@ class DesktopPrivacyApplet extends Applet.TextIconApplet {
             this._renderedIcon = icon;
         }
         this.set_applet_label(this._showStatusText ? label : '');
-        this.set_applet_tooltip(tooltip);
-        this.actor.set_accessible_name(tooltip);
+        this.set_applet_tooltip(issue || tooltip || status);
+        this.actor.set_accessible_name([status, issue || action].join(' · '));
         this._statusItem.setLabel(statusDetails);
         this._toggleItem.setLabel(action);
         this._toggleItem.setSensitive(visible !== null && !problem);

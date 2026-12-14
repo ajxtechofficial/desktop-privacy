@@ -43,6 +43,7 @@ paths = [Path('README.md'), Path('CHANGELOG.md'), Path('LICENSE')]
 paths += [Path('docs') / doc for doc in ('ARCHITECTURE.md', 'RELEASING.md', 'TESTING.md')]
 paths += [Path('scripts') / script for script in ('common.sh', 'install.sh', 'uninstall.sh', 'verify.sh', 'package.sh')]
 paths += [Path('tests') / test for test in ('applet.js', 'visibility.js', 'lifecycle.sh')]
+paths += [applet / 'po' / f'{sys.argv[2]}.pot']
 paths += [applet / filename for filename in sys.argv[3:]]
 
 entries = {}
