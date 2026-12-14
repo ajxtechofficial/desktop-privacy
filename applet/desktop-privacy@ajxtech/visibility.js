@@ -1,3 +1,4 @@
+/* exported DesktopVisibility */
 const {Gio} = imports.gi;
 
 const SCHEMA = 'org.nemo.desktop';

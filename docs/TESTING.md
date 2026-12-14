@@ -1,8 +1,14 @@
 # Testing
 
+## Running the checks
+
+From a source checkout, CI runs ESLint 9.39.5 on the applet and JavaScript tests, ShellCheck on Bash, and the isolated suite with distribution Cinnamon, CJS, Muffin and Nemo packages. It compares the translation template with Cinnamon’s extractor, tests an extracted ZIP and checks that rebuilding produces identical bytes. To run the JavaScript lint locally, use `npx --yes eslint@9.39.5 applet tests --max-warnings=0`. Lint tools are development dependencies.
+
+The controller tests load Muffin’s Clutter typelib, simulate input dispatch, and check that Space, Return, keypad Enter, Menu and Shift+F10 are handled and Tab propagates. They also inject preference-write, binding, subscription and teardown failures. The lifecycle suite uses a temporary home and reads layout changes across separate processes with Gio’s keyfile backend.
+
 ## Automated results
 
-Run `./scripts/verify.sh` from the project root on Linux Mint Cinnamon. It uses the installed Nemo schema with isolated backends. It requires CJS, Python 3, Git and the tools used by the installer.
+The table records checks on the published 1.0.0 release. Run `./scripts/verify.sh` from the project root on Linux Mint Cinnamon. It uses the installed Nemo schema with isolated backends. It requires CJS, Python 3, Git and the tools used by the installer.
 
 | Check | Result on Linux Mint 22.3, Cinnamon 6.6.9, Nemo 6.6.3 |
 | --- | --- |

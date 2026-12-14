@@ -1,3 +1,4 @@
+imports.gi.versions.Clutter = '0';
 const {Atk, Clutter, Gio, GLib} = imports.gi;
 const Params = imports.misc.params;
 // Cinnamon installs this formatter during shell initialization.
@@ -124,10 +125,11 @@ const ui = {
     popupMenu: {PopupMenuItem: MenuItem},
     settings: {AppletSettings},
 };
-const repeated = 4;
+const repeated = Clutter.EventFlags.FLAG_REPEATED;
+equal(typeof Clutter.Event.prototype.get_flags, 'function', 'Muffin event flags accessor');
+equal(typeof Clutter.get_current_event, 'function', 'Muffin current event accessor');
 let currentEvent = null;
 const testClutter = Object.create(Clutter, {
-    EventFlags: {value: {FLAG_REPEATED: repeated}},
     get_current_event: {value: () => currentEvent},
 });
 function dispatchShortcut(callback, flags, stageDispatch = false) {

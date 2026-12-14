@@ -1,3 +1,4 @@
+/* exported main */
 const {Atk, Clutter, GLib} = imports.gi;
 const Applet = imports.ui.applet;
 const Main = imports.ui.main;

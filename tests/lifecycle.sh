@@ -43,6 +43,20 @@ printf 'Synthetic fixture text\n' > "$HOME/Desktop/test folder/example.txt"
 ln -s -- 'test folder/example.txt' "$HOME/Desktop/example link"
 desktop_snapshot > "$scratch/original-desktop"
 
+gsettings set "$SCHEMA" "$LAYOUT_KEY" "'false::true'"
+cjs -I "$project/applet/$UUID" -c '
+    const visibility = new imports.visibility.DesktopVisibility();
+    visibility.toggle(null, () => {});
+    visibility.destroy();
+'
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'false::false'" ]]
+cjs -I "$project/applet/$UUID" -c '
+    const visibility = new imports.visibility.DesktopVisibility();
+    visibility.toggle("false::true", () => {});
+    visibility.destroy();
+'
+[[ $(gsettings get "$SCHEMA" "$LAYOUT_KEY") == "'false::true'" ]]
+
 printf '%s\n' '{"restore-layout":{"value":"true::true"}}' > "$current_config"
 printf '%s\n' '{"restore-layout":{"value":"false::true"}}' > "$legacy_config"
 cp -- "$current_config" "$scratch/original-config"

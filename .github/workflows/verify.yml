@@ -1,0 +1,54 @@
+name: Verify applet
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npx --yes eslint@9.39.5 applet tests --max-warnings=0
+      - run: shellcheck --severity=error scripts/*.sh tests/*.sh
+
+  test:
+    runs-on: ubuntu-24.04
+    container: debian:forky
+    steps:
+      - name: Install Cinnamon and verification tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            cinnamon nemo cjs git gettext python3-polib python3-pytz unzip
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare an unprivileged test account
+        run: |
+          useradd --create-home tester
+          chown -R tester "$GITHUB_WORKSPACE"
+      - name: Test source, catalogs and installable archive
+        shell: bash
+        run: |
+          runuser -u tester -- bash -eu <<'CHECK'
+          cinnamon --version
+          cjs --version
+          ./scripts/verify.sh
+          uuid=desktop-privacy@ajxtech
+          catalog=$(mktemp)
+          cinnamon-xlet-makepot -o "$catalog" "applet/$uuid"
+          msgcmp --use-untranslated --no-fuzzy-matching "$catalog" "applet/$uuid/po/$uuid.pot"
+          msgcmp --use-untranslated --no-fuzzy-matching "applet/$uuid/po/$uuid.pot" "$catalog"
+          ./scripts/package.sh
+          cd dist
+          sha256sum -c *.zip.sha256
+          unzip -q desktop-privacy-*.zip
+          cd desktop-privacy-*/
+          ./scripts/verify.sh
+          ./scripts/package.sh
+          cmp dist/desktop-privacy-*.zip ../desktop-privacy-*.zip
+          CHECK

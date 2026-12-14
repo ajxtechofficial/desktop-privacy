@@ -73,7 +73,14 @@ print('Metadata, settings schema, and icon structure checks passed.')
 PY
 
 GSETTINGS_BACKEND=memory cjs -I "$applet_dir" "$project/tests/visibility.js"
-GSETTINGS_BACKEND=memory cjs -I /usr/share/cinnamon/js -I "$applet_dir" "$project/tests/applet.js" "$applet_dir"
+# Standalone CJS otherwise finds system Clutter instead of Cinnamon's Muffin fork.
+for muffin_dir in /usr/lib*/muffin /usr/lib/*/muffin; do
+    [[ ! -f $muffin_dir/Clutter-0.typelib ]] || break
+done
+[[ -f $muffin_dir/Clutter-0.typelib ]] || die 'The Muffin Clutter typelib is required for controller tests.'
+GI_TYPELIB_PATH="$muffin_dir${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}" \
+    LD_LIBRARY_PATH="$muffin_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    GSETTINGS_BACKEND=memory cjs -I /usr/share/cinnamon/js -I "$applet_dir" "$project/tests/applet.js" "$applet_dir"
 GSETTINGS_BACKEND=memory cjs -I /usr/share/cinnamon/js -c '
     const {requireModule} = imports.misc.fileUtils;
     const {DesktopVisibility} = requireModule("./visibility", ARGV[0], {}, "applet");
