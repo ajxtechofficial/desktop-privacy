@@ -87,6 +87,8 @@ restore_icons() {
             printf 'Nemo already has a visible desktop layout.\n'
             return
             ;;
+        "'false::false'") ;;
+        *) die 'The Nemo desktop layout is unrecognized.' ;;
     esac
     [[ $(gsettings writable "$SCHEMA" "$LAYOUT_KEY") == true ]] ||
         die 'The Nemo desktop layout is read-only.'
@@ -97,20 +99,23 @@ from pathlib import Path
 import sys
 
 visible = {'true::false', 'true::true', 'false::true'}
+preferred = 'true::false'
 for name in sys.argv[2:]:
     directory = Path(name)
     config = directory / (sys.argv[1] + '.json')
     if directory.is_symlink() or config.is_symlink():
-        continue
+        break
     try:
         layout = json.loads(config.read_text(encoding='utf-8'))['restore-layout']['value']
         if isinstance(layout, str) and layout in visible:
-            print(layout)
-            break
+            preferred = layout
+    except FileNotFoundError:
+        continue
     except (OSError, ValueError, TypeError, KeyError):
         pass
-else:
-    print('true::false')
+    # Cinnamon uses the legacy file only if the current file is absent.
+    break
+print(preferred)
 PY
 )
     gsettings set "$SCHEMA" "$LAYOUT_KEY" "'$preferred'" || die 'Could not restore desktop icons.'
